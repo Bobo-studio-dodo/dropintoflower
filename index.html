@@ -124,7 +124,10 @@ const TEXT = {
   boardFail: '網路好像不太穩，請再試一次。',
   boardMax: 40,                                         // 最多幾個字
   // 回應別人的「如果」：點跑馬燈上的一句，跳出小卡，選一句溫柔的回應送給他（可以改字、增減句子）
-  mqHint: '輕點上面飄過的任何一句「如果」，<br>把一句溫柔的話，送給寫下它的人',   // 跑馬燈下方的引導（<br> 是換行）
+  wallHint: '輕點一張紙條，把一句溫柔的話送給寫下它的人',   // 紙條牆上方的引導
+  wallMore: '換一批「如果」 ↻',
+  wallCount: '已收到 {n} 份溫柔',                             // 紙條右下角（{n} 是收到的回應數，0 則不顯示）
+  writeTitle: '也寫下你的「如果」',
   replies: ['我也有過', '抱抱那時候的你', '你已經走很遠了'],
   replyHint: '點一句你想說的，把祝福送給他',
   replyDone: '送出了，謝謝你的溫柔',
@@ -345,20 +348,32 @@ const TEXT = {
   .board-form .msg{min-height:1.6em;margin:0;font-size:clamp(15px,.3vw + 14px,18px);color:var(--accent);text-shadow:var(--glow)}
   .board-form .btn-main{border:0;cursor:pointer;font-family:inherit}
   .board-form .btn-main:disabled{opacity:.5;cursor:default}
-  /* 跑馬燈上的每一句都可以點 */
-  .marquee .mq-i{cursor:pointer;transition:color .2s}
-  .marquee .mq-i:hover{color:var(--accent)}
-  .marquee .mq-i:focus-visible{outline:2px solid var(--main);outline-offset:4px}
-  .marquee.paused .row{animation-play-state:paused}
-  /* 跑馬燈下方的引導：箭頭往上輕輕跳，提醒去點上面的句子 */
-  .mq-hint{margin:clamp(18px,2.4vw,26px) auto 0!important;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
-    font-family:var(--serif);font-size:clamp(17px,.5vw + 15px,21px)!important;line-height:1.7;letter-spacing:.08em;color:var(--accent)!important;text-shadow:var(--glow)}
-  .mq-hand{font-family:var(--sans);font-size:1.3em;line-height:1;animation:mqHand 1.6s ease-in-out infinite}
-  @keyframes mqHand{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-7px);opacity:1}}
-  /* 跑馬燈裡每隔幾秒，有一句會亮一下，吸引大家去點 */
-  .marquee .mq-i.ping{animation:mqPing 1.8s ease}
-  @keyframes mqPing{0%,100%{color:inherit;text-shadow:var(--glow)}35%,65%{color:var(--accent);text-shadow:0 0 12px rgba(255,255,255,1),0 0 22px rgba(255,236,220,.9)}}
-  @media (prefers-reduced-motion:reduce){ .mq-hand,.marquee .mq-i.ping{animation:none} }
+  /* 「如果」紙條牆：大家寫下的如果，像一張張紙條貼在牆上，輕輕浮動；點一張可以回應 */
+  .wall-hint{margin:clamp(26px,3.4vw,40px) auto 0!important;font-family:var(--serif);font-size:clamp(17px,.5vw + 15px,21px)!important;color:var(--accent)!important;letter-spacing:.08em}
+  .ifwall{columns:2;column-gap:clamp(12px,2vw,20px);max-width:1040px;margin:clamp(16px,2.4vw,26px) auto 0;text-align:left}
+  @media (min-width:600px){ .ifwall{columns:3} }
+  @media (min-width:1000px){ .ifwall{columns:4} }
+  .ifnote{position:relative;display:block;width:100%;margin:0 0 clamp(12px,2vw,20px);padding:22px 16px 12px;break-inside:avoid;border:0;cursor:pointer;
+    font-family:var(--serif);font-size:clamp(17px,.4vw + 15px,20px);line-height:1.7;color:var(--text);text-align:left;letter-spacing:.03em;
+    background:linear-gradient(180deg,#fffdf8,#f7f1e3);border-radius:3px 12px 5px 14px;box-shadow:0 8px 20px rgba(31,43,49,.10),0 1px 2px rgba(31,43,49,.08);
+    rotate:var(--r,0deg);animation:noteIn .6s ease both,noteFloat 7s ease-in-out var(--d,0s) infinite alternate;transition:box-shadow .25s,color .25s}
+  .ifnote::before{content:"";position:absolute;top:-7px;left:50%;width:52px;height:16px;margin-left:-26px;rotate:-3deg;background:rgba(168,90,84,.18);border-radius:2px}
+  .ifnote:hover,.ifnote:focus-visible{color:var(--accent);box-shadow:0 12px 26px rgba(31,43,49,.16)}
+  .ifnote:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+  .ifnote .n{display:block;margin-top:8px;font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--main);opacity:.8;text-align:right}
+  .ifnote.new{background:linear-gradient(180deg,#fff7f2,#fbe9e2)}
+  @keyframes noteIn{from{opacity:0;transform:translateY(10px)}}
+  @keyframes noteFloat{to{transform:translateY(-5px)}}
+  .wall-more{display:block;margin:6px auto 0;padding:10px 18px;border:0;background:none;cursor:pointer;font-family:var(--serif);font-size:clamp(16px,.3vw + 15px,18px);
+    letter-spacing:.12em;color:var(--main);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+  .wall-more:hover{color:var(--accent)}
+  /* 寫下自己的如果：一張羽毛紙 */
+  .write-box{max-width:600px;margin:clamp(34px,4.6vw,56px) auto 0;padding:clamp(20px,3vw,30px) clamp(16px,3vw,28px) 10px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,253,247,.9),rgba(247,241,227,.86));box-shadow:0 10px 30px rgba(31,43,49,.10)}
+  .write-box h3{margin:0;font-family:var(--serif);font-weight:normal;font-size:clamp(20px,.6vw + 17px,25px);letter-spacing:.12em;color:var(--main)}
+  .write-box .board-form{margin-top:14px}
+  .write-box .board-form textarea{background:#fffdf7;border:1px solid rgba(78,116,134,.22);border-radius:12px;line-height:2;
+    background-image:repeating-linear-gradient(transparent 0 calc(2em - 1px),rgba(78,116,134,.2) calc(2em - 1px) 2em);background-attachment:local}
   /* 回應小卡：霧面淺色卡，上下細線，不用框 */
   .reply-ov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;
     background:rgba(214,226,232,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:rIn .35s ease}
@@ -384,16 +399,6 @@ const TEXT = {
   .reply-card:focus{outline:none} .reply-x:focus{outline:none} .reply-x:focus-visible{outline:2px solid var(--main);outline-offset:-6px}
   @media (min-width:600px){ .reply-card{width:min(84vw,560px)} .reply-q{font-size:clamp(26px,1vw + 20px,31px)} .reply-opts button{font-size:clamp(21px,.5vw + 18px,24px);padding:18px 4px} .reply-hint{font-size:18px} }
   .reply-hint{margin:16px 0 0;min-height:1.6em;font-size:clamp(15px,.3vw + 14px,17px);color:var(--main);letter-spacing:.12em}
-  /* 跑馬燈：兩排往不同方向慢慢移動 */
-  .marquee{margin:clamp(30px,4vw,48px) calc(-1 * max(22px,6vw)) 0;overflow:hidden;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,26px);padding:6px 0;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .marquee .row{display:flex;width:max-content;gap:0;animation:slide 60s linear infinite}
-  .marquee .row.r2{animation-direction:reverse;animation-duration:72s}
-  .marquee .row.r3{animation-duration:84s}
-  .marquee:hover .row{animation-play-state:paused}
-  .marquee span{white-space:nowrap;padding:0 1.8em;font-family:var(--serif);font-size:clamp(19px,.6vw + 16px,24px);line-height:1.6;color:var(--text);text-shadow:var(--glow);position:relative}
-  .marquee span::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--accent);opacity:.45}
-  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ═══════════════ 5. 卡牌怎麼陪你 ═══════════════ */
   .steps{list-style:none;margin:0 auto;padding:0;display:grid;gap:clamp(26px,4vw,48px);max-width:1080px;counter-reset:s}
@@ -478,12 +483,23 @@ const TEXT = {
     .sec + .sec::before{transform:translateX(-50%)} .sec h2::after,.steps h3::after,.keeper-say .tag::after{transform:none;transition:none}
     .flip .in{transition:none}
     .btn-main,.entry a,.photo .frames a,.hero-btns a{transition:none}
-    .marquee .row{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:10px}
-    .marquee .row.r2,.marquee .row.r3{display:none}
+    .ifnote{animation:none}
     .reply-ov,.reply-card{animation:none}
   }
 </style>
-<link rel="stylesheet" href="site-bg.css?v=1119c">
+<link rel="stylesheet" href="site-bg.css?v=1201a">
+
+<style id="type-scale">
+/* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
+.sec h2{font-size:var(--fs-h2)}
+.sec p,.entry p,.foot p,.def,.dedi,.ifnote,.board-form textarea,.face.back .tx,.face.back .one{font-size:var(--fs-body)}
+.lead,.invite p,.keeper-say blockquote,.reply-q,.face.back .th{font-size:var(--fs-lead)}
+.sub,.down,.hero.play #skip,.board-form .msg,.wall-more,.reply-hint,.sec .hint,.face .th,.keeper-say .tag{font-size:var(--fs-small)}
+.wall-hint{font-size:var(--fs-body)!important}
+.board-form .meta,.ifnote .n,.keeper-say .role,.photo .frames span,.foot .copy{font-size:var(--fs-note)}
+.btn-main,.reply-opts button{font-size:var(--fs-btn)}
+.steps h3,.write-box h3,.face .nm,.foot h3{font-size:var(--fs-h3)}
+</style>
 </head>
 
 <body data-fx-petals="back">
@@ -555,18 +571,22 @@ const TEXT = {
     <section class="sec" id="board">
       <h2 class="reveal" data-t="boardTitle"></h2>
       <p class="reveal" data-t="board"></p>
-      <form class="board-form reveal" id="boardForm" autocomplete="off">
+      <p class="wall-hint reveal" data-t="wallHint"></p>
+      <div class="ifwall" id="ifwall" aria-label="大家寫下的如果"></div>
+      <button class="wall-more" id="wallMore" type="button" data-t="wallMore"></button>
+      <div class="write-box reveal">
+      <h3 data-t="writeTitle"></h3>
+      <form class="board-form" id="boardForm" autocomplete="off">
         <label class="hp" aria-hidden="true">請勿填寫<input type="text" name="hp" tabindex="-1"></label>
         <textarea id="boardText" rows="3" aria-label="寫下你的如果"></textarea>
         <div class="meta"><span data-t="boardNote"></span><span id="boardCount"></span></div>
         <button class="btn-main" type="submit" data-t="boardBtn"></button>
         <p class="msg" id="boardMsg" role="status"></p>
       </form>
-      <div class="marquee" id="marquee" aria-label="大家寫下的如果"><div class="row" id="mq1"></div><div class="row r2" id="mq2"></div><div class="row r3" id="mq3"></div></div>
-      <p class="mq-hint"><span class="mq-hand" aria-hidden="true">↑</span><span data-t="mqHint"></span></p>
+      </div>
     </section>
 
-    <!-- 回應小卡：點跑馬燈上的一句時出現 -->
+    <!-- 回應小卡：點紙條牆上的一張時出現 -->
     <div class="reply-ov" id="replyOv" hidden>
       <div class="reply-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="replyQ">
         <button class="reply-x" type="button" aria-label="關閉">×</button>
@@ -722,33 +742,30 @@ const badText = t => /(https?:|www\.|\.com|09\d{2}[-\s]?\d{3}[-\s]?\d{3})/i.test
 let boardList = [];
 try { boardList = JSON.parse(localStorage.getItem('boardCache') || '[]').filter(x => typeof x === 'string'); } catch (e) {}
 
-function drawMarquee(){
-  const list = boardList.length ? boardList : TEXT.ifs;
-  // 分成三排；留言太少時各排換個順序重複使用
-  const parts = [[], [], []]; list.forEach((t, i) => parts[i % 3].push(t));
-  const a = parts[0], b = parts[1].length ? parts[1] : list.slice().reverse(), c = parts[2].length ? parts[2] : list.slice(1).concat(list.slice(0, 1));
-  // 每一句都可以點（回應）；後半段是為了無縫循環複製的，讀螢幕軟體略過
-  const row = arr => { let r = arr.slice(); while (r.length < 6) r = r.concat(arr);
-    return r.map(t => `<span class="mq-i" role="button" tabindex="0">${esc(t)}</span>`).join('') + r.map(t => `<span class="mq-i" aria-hidden="true">${esc(t)}</span>`).join(''); };
-  $('#mq1').innerHTML = row(a); $('#mq2').innerHTML = row(b); $('#mq3').innerHTML = row(c);
+/* 「如果」紙條牆：從大家的留言裡隨機挑幾張（手機 6 張、平板 9 張、電腦 12 張），按「換一批」再挑別的 */
+let boardCounts = {};                 // 每一句收到的回應次數：{ 留言: { 回應: 次數 } }
+let wallShown = [], wallNew = '', wallTouched = false;
+const wallSize = () => innerWidth >= 1000 ? 12 : innerWidth >= 600 ? 9 : 6;
+const totalReplies = t => Object.values(boardCounts[t] || {}).reduce((a, n) => a + (+n || 0), 0);
+function drawWall(fresh){
+  const pool = [...new Set((boardList.length ? boardList : TEXT.ifs).map(clean))].filter(Boolean), n = wallSize();
+  if (fresh || !wallShown.length){
+    let rest = pool.filter(t => !wallShown.includes(t)); if (rest.length < n) rest = pool.slice();
+    for (let i = rest.length - 1; i > 0; i--){ const k = Math.random() * (i + 1) | 0; [rest[i], rest[k]] = [rest[k], rest[i]]; }
+    wallShown = rest.slice(0, n);
+  }
+  if (wallNew){ wallShown = [wallNew].concat(wallShown.filter(t => t !== wallNew)).slice(0, n); }
+  $('#ifwall').innerHTML = wallShown.map((t, i) => {
+    const c = totalReplies(t);
+    return `<button type="button" class="ifnote${t === wallNew ? ' new' : ''}" style="--r:${[-2.2, 1.6, -1, 2.4, -1.8, 1][i % 6]}deg;--d:${(i % 5) * -1.3}s">`
+      + `${esc(t)}<span class="n">${c ? TEXT.wallCount.replace('{n}', c) : ''}</span></button>`;
+  }).join('');
+  $('#wallMore').hidden = pool.length <= n;
 }
-drawMarquee();
-// 每隔幾秒讓畫面上的一句亮一下（只在留言板出現在畫面時）
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const mq = $('#marquee'); let seen = false;
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(mq);
-  setInterval(() => {
-    if (!seen || mq.classList.contains('paused')) return;
-    const box = mq.getBoundingClientRect();
-    const vis = [...mq.querySelectorAll('.mq-i')].filter(s => { const r = s.getBoundingClientRect(); return r.left > box.left + 20 && r.right < box.right - 20; });
-    const s = vis[Math.random() * vis.length | 0]; if (!s) return;
-    s.classList.remove('ping'); void s.offsetWidth; s.classList.add('ping');
-  }, 3200);
-})();
+drawWall();
+$('#wallMore').addEventListener('click', () => { wallTouched = true; wallNew = ''; drawWall(true); });
 
 // 讀最新的留言（最多等 1.2 秒，開場不會因此變慢）
-let boardCounts = {};                 // 每一句收到的回應次數：{ 留言: { 回應: 次數 } }
 const boardReady = new Promise(done => {
   const tm = setTimeout(done, 1200);  // 開場最多等 1.2 秒；之後讀到的回應次數照樣會更新
   fetch(BOARD_URL + '?action=board')
@@ -756,7 +773,8 @@ const boardReady = new Promise(done => {
     .then(j => {
       const items = (j && j.items || []).map(clean).filter(t => t && t.length <= 60 && !badText(t));
       if (j && j.counts && typeof j.counts === 'object') boardCounts = j.counts;
-      if (items.length){ boardList = items; try { localStorage.setItem('boardCache', JSON.stringify(items.slice(0, 60))); } catch (e) {} drawMarquee(); }
+      if (items.length){ boardList = items; try { localStorage.setItem('boardCache', JSON.stringify(items.slice(0, 60))); } catch (e) {} }
+      drawWall(!wallTouched);
     })
     .catch(() => {})
     .finally(() => { clearTimeout(tm); done(); });
@@ -783,9 +801,9 @@ const boardReady = new Promise(done => {
         headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ type:'board', text: t, hp: f.hp.value }) });
       clearTimeout(tm);
       try { localStorage.setItem('boardLast', Date.now()); } catch (e2) {}
-      boardList = [t].concat(boardList.filter(x => x !== t));          // 馬上出現在跑馬燈
+      boardList = [t].concat(boardList.filter(x => x !== t));          // 馬上貼到紙條牆的第一張
       try { localStorage.setItem('boardCache', JSON.stringify(boardList.slice(0, 60))); } catch (e2) {}
-      drawMarquee();
+      wallNew = t; drawWall();
       ta.value = TEXT.boardStart; upd(); msg.textContent = TEXT.boardOk;
     } catch (err) { msg.textContent = TEXT.boardFail; }
     btn.disabled = false;
@@ -794,7 +812,7 @@ const boardReady = new Promise(done => {
 
 /* ---------- 回應別人的「如果」 ---------- */
 (() => {
-  const mq = $('#marquee'), ov = $('#replyOv'), q = $('#replyQ'), opts = $('#replyOpts'), hint = $('#replyHint');
+  const wall = $('#ifwall'), ov = $('#replyOv'), q = $('#replyQ'), opts = $('#replyOpts'), hint = $('#replyHint');
   let mine = {}; try { mine = JSON.parse(localStorage.getItem('replyMine') || '{}') || {}; } catch (e) {}
   let cur = '', lastFocus = null;
   const count = (t, r) => ((boardCounts[t] || {})[r] || 0);
@@ -807,11 +825,10 @@ const boardReady = new Promise(done => {
   function open(t){
     cur = clean(t); if (!cur) return;
     lastFocus = document.activeElement; q.textContent = cur; draw();
-    ov.hidden = false; mq.classList.add('paused'); ov.querySelector('.reply-card').focus({ preventScroll: true });
+    wallTouched = true; ov.hidden = false; ov.querySelector('.reply-card').focus({ preventScroll: true });
   }
-  function close(){ ov.hidden = true; mq.classList.remove('paused'); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
-  mq.addEventListener('click', e => { const s = e.target.closest('.mq-i'); if (s) open(s.textContent); });
-  mq.addEventListener('keydown', e => { const s = e.target.closest('.mq-i'); if (s && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); open(s.textContent); } });
+  function close(){ ov.hidden = true; drawWall(); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
+  wall.addEventListener('click', e => { const s = e.target.closest('.ifnote'); if (s) open(s.firstChild.textContent); });
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.reply-x')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) close(); });
   opts.addEventListener('click', async e => {

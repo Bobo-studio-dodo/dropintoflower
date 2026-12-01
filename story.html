@@ -320,7 +320,18 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
     #onsite img.ill{max-width:min(60%,380px)}
   }
 </style>
-<link rel="stylesheet" href="site-bg.css?v=1119c">
+<link rel="stylesheet" href="site-bg.css?v=1201a">
+
+<style id="type-scale">
+/* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
+:root{--em:var(--fs-dialog)}
+.cbox p,#in-text,#note-q,#note-txt,#pickTip{font-size:var(--fs-body)!important}
+.cbox .small,#in-one,#note-tip,.link,.ctrl button{font-size:var(--fs-small)!important}
+#note-pre{font-size:var(--fs-lead)}
+.mbox h3,#intro h3,.fb h3{font-size:var(--fs-h3)}
+.big,#choices button,#cchoices button{font-size:var(--fs-btn)!important}
+#cchoices .cq{font-size:var(--fs-lead)}
+</style>
 </head>
 
 <body>

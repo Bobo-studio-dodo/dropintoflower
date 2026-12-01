@@ -591,7 +591,19 @@ body.noseed .seed::after{content:"";display:block;width:60%;height:75%;margin:12
 .closing .who{color:#4e7486;text-align:right;margin:22px 4% 0 0!important}
 .closing::before{background:var(--hairL)!important;width:180px!important}
 </style>
-<link rel="stylesheet" href="site-bg.css?v=1119c">
+<link rel="stylesheet" href="site-bg.css?v=1201a">
+
+<style id="type-scale">
+/* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
+.dialog{--em:var(--fs-dialog)}
+.btn,.themes .btn,.pile{font-size:var(--fs-btn)}
+#loadText,.lvq,#scoreText,.result .score{font-size:var(--fs-lead)}
+.notice-box h3,#talkPanel .pk h3,.title,.result h2,.panel2 h2,.rv h3,.rec-title{font-size:var(--fs-h3)}
+.notice-box p,#talkPanel .pk p,.hint,#sortGuide,.seedrow .nm,.result p,.panel2 .q,.box,.closing p{font-size:var(--fs-body)}
+#notice,.dialog .nav button,#reviewBtn,.level,#s-level .level,#s-level .hint,.panel2 .sub,.rv .item,.rec-tip,.closing .who,#fbMsg,#toast{font-size:var(--fs-small)}
+.res-shop p{font-size:var(--fs-small)!important}
+.pile .count,.branch .tick,.rv .empty{font-size:var(--fs-note)}
+</style>
 </head>
 <body>
 <div class="site-bg" aria-hidden="true"></div>

@@ -8,6 +8,31 @@
 @font-face{font-family:"FYSong";src:url("fonts/FengYaSong.woff2?v=1119b") format("woff2");font-display:swap}
 
 /* ═══════════════════════════════════════════════
+   全站字級表（所有頁面共用；想整體放大縮小，改這裡就好）
+              手機      平板（≥600px）  電腦（≥1200px）
+   註記 note    13        15            15     數量小字、角色名、版權
+   輔助 small   15        17            17     提示、說明小字、次要按鈕
+   內文 body    17        20            20     一般段落、表單
+   引言 lead    19        23            23     標語、引言、重點句
+   按鈕 btn     18        21            21     主要按鈕
+   小標 h3      20        24            24     卡片、區塊內小標題
+   標題 h2      24        30            32     區塊標題
+   大標 h1      28        36            40     頁面主標題
+   對話 dialog  21        25            25     小故事／線上體驗卡牌的對話框
+   ═══════════════════════════════════════════════ */
+:root{
+  --fs-note:13px;--fs-small:15px;--fs-body:17px;--fs-lead:19px;--fs-btn:18px;
+  --fs-h3:20px;--fs-h2:24px;--fs-h1:28px;--fs-dialog:21px;
+}
+@media (min-width:600px){
+  :root{--fs-note:15px;--fs-small:17px;--fs-body:20px;--fs-lead:23px;--fs-btn:21px;
+        --fs-h3:24px;--fs-h2:30px;--fs-h1:36px;--fs-dialog:25px}
+}
+@media (min-width:1200px){
+  :root{--fs-h2:32px;--fs-h1:40px}
+}
+
+/* ═══════════════════════════════════════════════
    《遺落成華》全站共用背景：雲裡霧裡的天空
    天空漸層＋右上一點暖光＋中間一層薄霧（不動）
    ＋上方慢慢飄的雲絲（::before）＋下方慢慢流動的雲海（::after）
