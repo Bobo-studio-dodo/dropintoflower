@@ -90,9 +90,9 @@ h1{font-size:clamp(28px,1.2vw + 22px,40px);line-height:1.4;margin:4px 0 10px}
 .spec{display:grid;grid-template-columns:auto 1fr}
 .spec dt,.spec dd{padding:12px 0;border-bottom:1px solid var(--line)}
 .spec dt{color:var(--main);padding-right:24px;white-space:nowrap}
-/* 盒裝內容物：像一般商品頁的「包裝內容」，一格一樣東西，數量放大 */
+/* 包裝內容物：像一般商品頁的「包裝內容」 */
 .box-note{text-align:center;color:var(--main);margin:-10px 0 22px}
-/* 盒裝內容物：像商品頁的「包裝清單」— 編號、品名、點點引線、數量 */
+/* 包裝內容物：像商品頁的「包裝清單」— 編號、品名、點點引線、數量 */
 .box{list-style:none;margin:0 auto;padding:0;max-width:760px;display:grid;grid-template-columns:1fr;column-gap:48px}
 @media (min-width:760px){ .box{grid-template-columns:1fr 1fr} }
 .box li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
@@ -194,7 +194,7 @@ h1{font-size:clamp(28px,1.2vw + 22px,40px);line-height:1.4;margin:4px 0 10px}
   .gallery{position:static}
 }
 </style>
-<link rel="stylesheet" href="site-bg.css?v=1201a">
+<link rel="stylesheet" href="site-bg.css?v=1201b">
 
 <style id="type-scale">
 /* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
@@ -206,6 +206,11 @@ h1{font-size:var(--fs-h1)}
 .box .nm{font-size:var(--fs-body)}
 .brand,.price-note,.top a,.box .q{font-size:var(--fs-small)}
 .box .no,.box .d{font-size:var(--fs-note)}
+/* 標題一律用貓啃風雅宋 */
+h1,h2,h3{font-family:var(--font-title);font-weight:normal}
+.notes h3{font-size:var(--fs-sub)}
+.sheet .lead,.lead{font-size:var(--fs-body)}
+.small,#spOnsite{font-size:var(--fs-small)!important}
 </style>
 </head>
 <body>
@@ -250,10 +255,10 @@ h1{font-size:var(--fs-h1)}
     </div>
   </section>
 
-  <!-- 盒裝內容物 -->
+  <!-- 包裝內容物 -->
   <section class="band">
     <div class="inner">
-      <h2>盒裝內容物</h2>
+      <h2>包裝內容物</h2>
       <p class="box-note" id="boxNote"></p>
       <ul class="box" id="box"></ul>
     </div>
@@ -348,7 +353,7 @@ const SHOP = {
     '5 個步驟，解開打結的遺憾思緒',
     '10 分鐘，找到你沒發現的成長'
   ],
-  // 盒裝內容物：[名稱, 數量, 補充說明（空白＝不顯示）]
+  // 包裝內容物（夾鏈袋包裝）：[名稱, 數量, 補充說明（空白＝不顯示）]
   box: [
     ['引導手冊', '1 份', ''],
     ['牌陣布', '1 張', ''],
@@ -359,28 +364,29 @@ const SHOP = {
     ['待培養的種子', '12 顆', '10 顆標記用・1 顆記分板用・1 顆備用'],
     ['計分板', '1 張', '']
   ],
-  boxNote: '一盒共 8 樣，打開就能開始和自己對話',
+  boxNote: '',                                // 標題下的一行小字（空白＝不顯示）
   spec: [
-    ['售價', 'NT$ 690（現場、預購同價）'],
+    ['售價', 'NT$ 690'],
+    ['包裝', '夾鏈袋'],
     ['適合人數', '1 人'],
     ['每次使用', '約 10 分鐘完成一次探索']
   ],
   howto: [                                   // 分成「現貨」「預購」兩組；開頭加上 ! 的那行會用紅色標示重點
     ['現貨', [
-      '數量有限，請到攤位找我們，或私訊 IG 討論',
-      '售價 690 元，以現金付款'
+      '攤位現場價 NT$ 690，現金付款，當場就能帶回家',
+      '數量有限，售完為止；也歡迎私訊 IG 詢問'
     ]],
     ['預購', [
-      '!請先在攤位以現金付清 690 元，再填寫預購表單',
-      '預購於展覽結束時截止，預計 2027 年 1 月出貨',
-      '以 7-11 賣貨便寄送，運費由購買者自行負擔'
+      '!在攤位現金付清 NT$ 690，再填寫預購表單',
+      '預購至展覽最後一天截止，預計 2027 年 1 月出貨',
+      '以 7-11 賣貨便寄到你指定的門市取貨，運費另計'
     ]]
   ],
 
   nowText: '現貨數量有限，歡迎直接到攤位找我們，或複製下面的文字私訊我們的 IG 討論～',
   nowCopy: '你好！我想購買《遺落成華》卡牌套組現貨 1 份，想跟你們討論購買方式～',
 
-  preInfo: '預購價 690 元／份，請先在攤位以現金付清。以 7-11 賣貨便寄送，運費由購買者自行負擔，預計 2027 年 1 月出貨。',
+  preInfo: '預購價 NT$ 690／份，在攤位現金付清後填寫表單即完成預購。預計 2027 年 1 月以 7-11 賣貨便寄到你指定的門市，運費另計。',
   paidText: '我已在攤位以現金付清預購金額（690 元 × 數量）',
 
   spText: '在下面填入想贊助的金額，複製文字後私訊我們的 IG，我們會再提供收款帳號 🌷',
@@ -409,7 +415,7 @@ $('#stock').textContent = SHOP.stock; $('#stock').classList.toggle('hid', !SHOP.
 $('#feature').textContent = SHOP.feature;
 $('#points').innerHTML = SHOP.points.map(t => `<li>${t}</li>`).join('');
 $('#spec').innerHTML = SHOP.spec.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
-$('#boxNote').textContent = SHOP.boxNote;
+$('#boxNote').textContent = SHOP.boxNote; $('#boxNote').classList.toggle('hid', !SHOP.boxNote);
 $('#box').innerHTML = SHOP.box.map(([n, q, d], i) => `<li><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${n}</span>`
   + `<b class="q">${q.replace(/(\d+)/, '<em>$1</em>')}</b>${d ? `<span class="d">${d}</span>` : ''}</li>`).join('');
 $('#pOrig').classList.toggle('hid', !SHOP.priceOrig);

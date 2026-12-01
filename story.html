@@ -246,6 +246,7 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
     background-image:repeating-linear-gradient(transparent 0 calc(2em - 1px),rgba(78,116,134,.25) calc(2em - 1px) 2em);background-attachment:local}
   #note-txt::placeholder{color:rgba(61,83,93,.45)}
   #note .paper:focus-within{border-color:rgba(78,116,134,.5)}
+  #note-onsite{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid rgba(61,83,93,.18);font-family:var(--serif);color:var(--accent,#a85a54);letter-spacing:.06em;line-height:1.6;text-wrap:pretty}
   #note-tip{margin:10px 0 6px;font-size:max(14px,calc(var(--em) * .6));line-height:1.6;color:#5d7480;text-wrap:pretty}
   #note .big{background:var(--deep);color:#fff;text-shadow:none;box-shadow:0 3px 0 rgba(61,83,93,.2)}
   #note .big.light{background:transparent;color:var(--deep);border:1px solid rgba(78,116,134,.45);box-shadow:none}
@@ -320,17 +321,21 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
     #onsite img.ill{max-width:min(60%,380px)}
   }
 </style>
-<link rel="stylesheet" href="site-bg.css?v=1201a">
+<link rel="stylesheet" href="site-bg.css?v=1201b">
 
 <style id="type-scale">
 /* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
 :root{--em:var(--fs-dialog)}
-.cbox p,#in-text,#note-q,#note-txt,#pickTip{font-size:var(--fs-body)!important}
+.cbox p,#in-text,#note-q,#note-txt,#note-onsite,#pickTip{font-size:var(--fs-body)!important}
 .cbox .small,#in-one,#note-tip,.link,.ctrl button{font-size:var(--fs-small)!important}
 #note-pre{font-size:var(--fs-lead)}
 .mbox h3,#intro h3,.fb h3{font-size:var(--fs-h3)}
 .big,#choices button,#cchoices button{font-size:var(--fs-btn)!important}
 #cchoices .cq{font-size:var(--fs-lead)}
+/* 標題一律用貓啃風雅宋 */
+h1,h2,h3{font-family:var(--font-title);font-weight:normal}
+.cue{font-size:var(--fs-body)}
+#talk-name{font-size:var(--fs-small)}
 </style>
 </head>
 
@@ -415,6 +420,7 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
 <!-- 羽毛書寫卡 -->
 <div id="note" class="ov hid" role="dialog" aria-modal="true" aria-labelledby="note-q">
   <div class="nbox" tabindex="-1">
+    <p id="note-onsite"></p>
     <p id="note-q"></p>
     <label class="paper"><img class="nf" src="images/feather.webp" alt="" onerror="this.remove()">
       <span id="note-pre"></span><textarea id="note-txt" maxlength="80" rows="4"></textarea></label>
@@ -487,7 +493,8 @@ const BTN_WROTE = '我寫好了', BTN_SKIPWRITE = '我想先跳過';
 // 羽毛書寫卡：可以直接在畫面上的羽毛紙打字（不打也可以，現場的人可以寫在實體羽毛紙上）
 const NOTE_PRE   = '如果那時，';
 const NOTE_PH    = '寫下那件讓你放不下的事……';
-const NOTE_TIP   = '在攤位現場的話，也可以寫在你手上的羽毛紙；這裡留白也沒關係。寫下的字只會留在這支手機上。';
+const NOTE_ONSITE = '在攤位現場的話，請打開手中的信件。';        // 羽毛卡最上面（以現場為主）
+const NOTE_TIP   = '這裡留白也沒關係。寫下的字只會留在這支手機上。';
 const LINE_THANKS = '謝謝你願意把它寫下來。';
 const LINES_END = [
   '要不要帶著羽毛，和我一起使用卡牌看看那時候的事情？',
@@ -737,7 +744,7 @@ function askWrite() { say([LINE_OPEN], openNote); }
 const note = $('#note'), noteTxt = $('#note-txt');
 function openNote() {
   $('#note-q').textContent = fill(LINE_WRITE); $('#note-pre').textContent = NOTE_PRE;
-  noteTxt.placeholder = NOTE_PH; $('#note-tip').textContent = NOTE_TIP;
+  noteTxt.placeholder = NOTE_PH; $('#note-tip').textContent = NOTE_TIP; $('#note-onsite').textContent = NOTE_ONSITE;
   $('#note-ok').textContent = BTN_WROTE; $('#note-skip').textContent = BTN_SKIPWRITE;
   try { noteTxt.value = localStorage.getItem('feather_text') || ''; } catch (e) { noteTxt.value = ''; }
   show(note); note.querySelector('.nbox').scrollTop = 0; note.querySelector('.nbox').focus({ preventScroll: true });
