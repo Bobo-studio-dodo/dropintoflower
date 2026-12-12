@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#cfdbe1">
+<meta name="theme-color" content="#e5edf2">
 <title>遺落成華｜把「如果」，慢慢變成「原來」</title>
 <meta name="description" content="《遺落成華》：以遺憾為主題的自我探索卡牌。陪你回到遺憾發生的那一刻，看清當時綁住你的因素，也看見一路走來的成長。">
 
@@ -53,10 +53,10 @@ const TEXT = {
   dedi: '致——被遺憾困住，<br>但不曾停止成長的你',
   lead: '遺憾會跨越時間，縈繞不散，直到你直面攤開這個故事。',
   def: '陪你回到遺憾發生的那一刻，看清當時綁住你的因素，也看見一路走來的成長。',
-  // 頁首的兩個圖片按鈕（label 是給讀螢幕軟體的名稱，畫面上不顯示）
+  // 頁首的兩個按鈕（text 是按鈕上的字；label 是給讀螢幕軟體的名稱）
   heroBtns: [
-    { href: 'story.html', img: 'images/btn-story.webp', label: '進入故事' },
-    { href: 'cards.html', img: 'images/btn-cards.webp', label: '線上體驗卡牌' }
+    { href: 'story.html', text: '前往冒險',     label: '進入故事' },
+    { href: 'cards.html', text: '線上體驗卡牌', label: '線上體驗卡牌' }
   ],
   down: '↓ 認識《遺落成華》',
   skip: '跳過',
@@ -74,7 +74,7 @@ const TEXT = {
   menuGroups: [ { t: '開始體驗', n: 2 }, { t: '更多', n: 4 } ],
 
   // 購買卡牌（頁尾資訊欄前面）
-  shop: { href: 'shop.html', img: 'images/btn-shop.webp', name: '購買卡牌', note: '把整套卡牌帶回家' },
+  shop: { href: 'shop.html', name: '購買卡牌', note: '把整套卡牌帶回家' },
 
   // 為什麼是遺憾
   whyTitle: '我們常聽見的那些「如果」',
@@ -93,16 +93,18 @@ const TEXT = {
   garden: '花園裡種著四種花，對應大學生最常見的四種遺憾。<br>當遺憾徘徊不去，它會奪走土壤的養分、遮住陽光，花就開不了。',
   flipHint: '點一朵花，翻面看看它的故事',
   flowers: [
-    { img: 'images/flower1.webp', name: '洋甘菊', theme: '友情',     one: '和朋友之間的交集',
+    // no、en、themeEn、tone：花卡上的標籤（取自 IG 花卡）；tone 'blue' 是藍灰色卡，空白是淺色卡
+    { img: 'images/flower1.webp', name: '洋甘菊', theme: '友情',     one: '和朋友之間的交集', no: 'NO. 3005', en: 'Chamomile', themeEn: 'Friendship', tone: '',
       text: '有些遺憾，是不知如何好好說話的爭執，或用錯了力道的討好；我們在倔強與沉默裡漸行漸遠，把想珍惜的夥伴，過成了再也回不去的曾經。' },
-    { img: 'images/flower2.webp', name: '桔梗花', theme: '愛情',     one: '對一個人的真心',
+    { img: 'images/flower2.webp', name: '桔梗花', theme: '愛情',     one: '對一個人的真心', no: 'NO. 7009', en: 'Balloon Flower', themeEn: 'Love', tone: 'blue',
       text: '有些遺憾，是錯把執念當成深愛，或太用力把愛變成了束縛；在不懂愛的歲月裡互相消磨，等到終於學會廣闊的溫柔，那個最想牽的手，早已走散在時光裡。' },
-    { img: 'images/flower3.webp', name: '繡球花', theme: '未來規劃', one: '那時對未來工作和課業的規劃',
+    { img: 'images/flower3.webp', name: '繡球花', theme: '未來規劃', one: '那時對未來工作和課業的規劃', no: 'NO. 5006', en: 'Hydrangea', themeEn: 'Plan', tone: 'blue',
       text: '有些遺憾，是因害怕犯錯而不敢啟程，或是順應了所有人的期待卻唯獨忘記了自己；在不斷的妥協與猶豫裡，發現最痛的，是悄悄的弄丟了心中念想的遠方。' },
-    { img: 'images/flower4.webp', name: '櫻花',   theme: '財務管理', one: '對金錢的取捨',
+    { img: 'images/flower4.webp', name: '櫻花',   theme: '財務管理', one: '對金錢的取捨', no: 'NO. 1004', en: 'Cherry blossoms', themeEn: 'Money', tone: '',
       text: '有些遺憾，是想過得更好卻踩進了盲目的泥淖，或是衝動購物來粉飾焦慮；我們用錯了經營生活的方式，直到自由被現實套牢，才懂得代價有多沉重。' }
   ],
   keeperTag: '知更鳥｜小知',
+  keeperNo: 'NO. 1219',                              // 小知花卡的編號（取自 IG）
   keeperRole: '花園的管理員',                        // 寫在「知更鳥｜小知」上面的小字
   keeper: '我會陪你回到那時候，放下那些沒發生的想像與糾結，把遺憾這片壞天氣趕出花園。',
 
@@ -356,8 +358,6 @@ const TEXT = {
     font-family:var(--serif);font-size:clamp(17px,.4vw + 15px,20px);line-height:1.7;color:var(--text);text-align:left;letter-spacing:.03em;
     background:linear-gradient(180deg,#fffdf8,#f7f1e3);border-radius:3px 12px 5px 14px;box-shadow:0 8px 20px rgba(31,43,49,.10),0 1px 2px rgba(31,43,49,.08);
     rotate:var(--r,0deg);animation:noteIn .6s ease both,noteFloat 7s ease-in-out var(--d,0s) infinite alternate;transition:box-shadow .25s,color .25s}
-  /* 效能：紙條牆不在畫面上、或正在捲動時，紙條先停止飄動 */
-  .ifwall:not(.inview) .ifnote,html.fx-scrolling .ifnote{animation-play-state:paused}
   .ifnote::before{content:"";position:absolute;top:-7px;left:50%;width:52px;height:16px;margin-left:-26px;rotate:-3deg;background:rgba(168,90,84,.18);border-radius:2px}
   .ifnote:hover,.ifnote:focus-visible{color:var(--accent);box-shadow:0 12px 26px rgba(31,43,49,.16)}
   .ifnote:focus-visible{outline:2px solid var(--main);outline-offset:3px}
@@ -489,6 +489,7 @@ const TEXT = {
   }
 </style>
 <link rel="stylesheet" href="site-bg.css?v=1212a">
+<link rel="stylesheet" href="site-paper.css?v=1212b">
 
 <style id="type-scale">
 /* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
@@ -503,10 +504,174 @@ const TEXT = {
 /* 標題一律用貓啃風雅宋 */
 h1,h2,h3{font-family:var(--font-title);font-weight:normal}
 </style>
+
+<style id="paper">
+/* ═══════════════════════════════════════════════════════════════
+   v7 紙張風（首頁）：方格紙底、花卡、便利貼、撕邊紙、紙膠帶、蠟封
+   共用的顏色與元件在 site-paper.css；這段只放首頁自己的排版
+   ═══════════════════════════════════════════════════════════════ */
+:root{--main:var(--ink);--text:var(--ink-2);--line:rgba(47,61,71,.22);--glow:none;
+  --hair:linear-gradient(90deg,transparent,rgba(47,61,71,.45) 22%,rgba(47,61,71,.45) 78%,transparent)}
+body{background-color:var(--paper)}
+.band-soft{background:none}
+.sec{padding:clamp(56px,8vw,104px) max(20px,6vw)}
+.sec + .sec::before{display:none}
+.sec h2{color:var(--ink);letter-spacing:var(--track);margin-bottom:clamp(16px,2.2vw,26px)}
+.sec h2::after{width:44px;margin-top:14px;background:rgba(47,61,71,.5);height:1px}
+.sec p{color:var(--ink-2);line-height:2}
+
+/* ── 頁首：文字放在一張貼了紙膠帶的花卡上 ── */
+.hero-text{background:var(--card);box-shadow:var(--shadow);border-radius:2px;padding:clamp(34px,5svh,52px) clamp(20px,4vw,44px) clamp(24px,3.6svh,36px);
+  margin-top:clamp(60px,9svh,96px);flex:0 1 auto;rotate:-.6deg}
+.hero-text::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;rotate:2deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.08)}
+.hero .sub{color:var(--ink-3);opacity:1}
+.title{color:var(--ink)}
+.dedi,.lead{color:var(--ink)}
+.lead::before{background:rgba(47,61,71,.45)}
+.def{color:var(--ink-2);opacity:1}
+.hero{justify-content:center}
+.garden{margin-top:clamp(14px,2.4svh,26px)}
+.down{color:var(--ink-2)}
+.hero.play .mist{background:var(--paper)}
+.hero.play .ifs{color:var(--ink)}
+@media (max-width:599px){ .hero-text{margin-top:58px;padding:28px 16px 20px} }
+@media (orientation:landscape) and (min-width:900px){
+  .hero-text{margin-top:0;padding:clamp(36px,6svh,60px) clamp(30px,3.4vw,52px)}
+}
+
+/* ── 為什麼是遺憾：撕邊橫線紙＋蠟封章 ── */
+.why-sheet{--lh:2em;max-width:680px;margin:0 auto;padding:clamp(40px,5vw,56px) clamp(22px,5vw,56px) clamp(56px,6vw,72px);rotate:.5deg;text-align:left}
+.why-sheet h2{text-align:center}
+.why-sheet p{line-height:2em;max-width:none}
+.why-sheet .p-seal{position:absolute;right:clamp(14px,3vw,30px);bottom:14px}
+
+/* ── 三個步驟：三張便利貼 ── */
+.steps{gap:clamp(22px,3vw,36px);max-width:1000px}
+.steps li{position:relative;background:var(--sheet);box-shadow:var(--shadow);padding:clamp(30px,4vw,40px) clamp(18px,3vw,26px) clamp(24px,3vw,30px);border-radius:2px}
+.steps li:nth-child(1){rotate:-1deg} .steps li:nth-child(2){rotate:.8deg} .steps li:nth-child(3){rotate:-.5deg}
+.steps li::before{position:absolute;top:-16px;left:18px;padding:.25em .7em .3em;background:var(--sticky);color:var(--sticky-ink);
+  font-size:var(--fs-sub);letter-spacing:.1em;line-height:1.2;opacity:1;rotate:-4deg;box-shadow:0 5px 9px -5px rgba(47,61,71,.35)}
+/* 編號便利貼上的紙膠帶 */
+.steps li::after{content:"";position:absolute;top:-22px;left:30px;width:40px;height:14px;rotate:6deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.1)}
+.steps h3{color:var(--ink)}
+.steps h3::after{background:rgba(47,61,71,.45)}
+.steps p{max-width:none}
+
+/* ── 心靈花園：IG 花卡，掛在麻繩上 ── */
+.flips{gap:clamp(26px,3vw,34px) clamp(16px,2.6vw,28px);padding-top:18px}
+.flips.p-line::before{display:none}
+/* 每張花卡上方各有一段麻繩，一排排起來就像晾在繩子上 */
+.flip.p-pin::before{content:"";position:absolute;z-index:2;top:-12px;left:calc(-1 * clamp(9px,1.4vw,15px));right:calc(-1 * clamp(9px,1.4vw,15px));height:12px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q50 12 100 2' fill='none' stroke='%238b7562' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.flip.flat::before{display:none}
+.flip{aspect-ratio:3/4.3}
+.face{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:2px;padding:clamp(14px,2vw,22px) clamp(12px,1.6vw,18px)}
+.flip.blue .face{background:var(--card-blue)}
+.face.front{justify-content:flex-start;align-items:flex-start;gap:0}
+.face.front .p-label{font-size:clamp(16px,.5vw + 14px,20px)}
+.face.front .p-arrow{position:absolute;left:clamp(22px,2.6vw,30px);top:clamp(86px,9vw,104px);bottom:24%}
+.face.front img{position:absolute;right:4%;top:24%;width:74%;height:auto;aspect-ratio:1;object-fit:contain}
+.face.front .p-sticky{position:absolute;left:clamp(8px,1.4vw,16px);bottom:clamp(14px,2vw,22px);font-size:clamp(17px,.5vw + 15px,21px);rotate:-5deg}
+.flip.blue .face.front .p-sticky{rotate:4deg}
+.face .nm{color:var(--ink);text-shadow:none}
+.face.back{background:var(--sheet);gap:8px}
+.face.back .th{color:var(--accent)}
+.face.back .one{color:var(--ink-2);border-bottom-color:var(--line)}
+.face.back .tx{color:var(--ink-2)}
+.flip.flat .face.back{box-shadow:var(--shadow)}
+@media (orientation:portrait) and (min-width:600px){ .face.front .p-label{font-size:23px} .face.front .p-sticky{font-size:24px} .face.front .p-arrow{top:118px} }
+@media (max-width:599px){ .flip{aspect-ratio:3/4.6} .face.front img{top:30%;width:80%} .face.front .p-arrow{display:none} }
+
+/* 小知：一張花卡 */
+.keeper-say{padding:clamp(22px,3vw,34px) clamp(20px,3vw,40px);rotate:-.6deg;max-width:720px}
+.keeper-say .p-label{font-size:clamp(17px,.5vw + 15px,21px)}
+.keeper-say .p-label .nm{padding:0;letter-spacing:.12em}
+.keeper-say .p-label .nm::after{display:none}
+.keeper-say .p-label .role{margin:0;opacity:1;letter-spacing:.14em;font-size:max(12px,.66em)}
+.keeper-say blockquote{color:var(--ink-2)}
+
+/* ── 留言板：撕下來的橫線紙條，用紙膠帶貼著 ── */
+.wall-hint{color:var(--accent)!important}
+.ifnote{--lh:1.7em;background-color:var(--sheet);
+  background-image:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh));background-position:0 20px;
+  border-radius:1px;box-shadow:var(--shadow);color:var(--ink);padding:26px 16px 12px;animation:noteIn .6s ease both}
+.ifnote::before{background:var(--tape);width:58px;height:18px;margin-left:-29px;top:-8px;box-shadow:0 1px 2px rgba(47,61,71,.08)}
+.ifnote:hover,.ifnote:focus-visible{box-shadow:var(--shadow-lift)}
+.ifnote.new{background-color:#fffbea}
+.ifnote .n{color:var(--ink-3)}
+.wall-more{color:var(--ink-2)}
+.write-box{--lh:2em;background:var(--sheet);box-shadow:var(--shadow);border-radius:2px;padding-top:clamp(28px,4vw,40px)}
+.write-box h3{color:var(--ink)}
+.write-box .p-seal{position:absolute;top:-24px;right:22px;width:50px;height:50px}
+.write-box .board-form textarea{background-color:transparent;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.board-form .meta{color:var(--ink-3);opacity:1}
+
+/* 回應小卡：一張白紙 */
+.reply-ov{background:rgba(229,237,242,.9)}
+.reply-card{background:var(--sheet);border:0;border-radius:2px;box-shadow:var(--shadow-lift)}
+.reply-q{color:var(--ink)}
+.reply-q::after{background:rgba(47,61,71,.45)}
+.reply-opts button{color:var(--ink-2)}
+.reply-hint{color:var(--ink-3)}
+
+/* ── 結尾邀請 ── */
+.invite p{color:var(--ink)}
+
+/* ── 打卡拍照：拍立得掛在麻繩上 ── */
+.photo .frames{border:0;padding-top:30px;gap:clamp(10px,2.4vw,30px)}
+.photo .frames.p-line::before{top:4px;left:0;right:0}
+.photo .frames a{position:relative;background:#fff;box-shadow:var(--shadow);border-radius:1px}
+.photo .frames a::after{top:-18px}
+.photo .frames span{color:var(--ink-2)}
+
+/* ── 購買卡牌 ── */
+.entry p{color:var(--ink-2)}
+
+/* ── 紙標籤按鈕（頁首兩顆、購買卡牌）：花卡標籤框的樣子 ── */
+.hero-btns{gap:14px;margin-top:clamp(20px,3svh,30px)}
+.hero-btns a.tag-btn,.entry a.tag-btn{width:auto;filter:none}
+.tag-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.9em;min-width:min(76vw,280px);padding:4px;text-decoration:none;
+  background:var(--sheet);border-radius:2px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.tag-btn .t{flex:1;display:flex;align-items:center;justify-content:center;gap:.8em;padding:.7em 1.4em;
+  font-family:var(--serif);font-size:var(--fs-sub);letter-spacing:.2em;color:var(--ink);white-space:nowrap}
+.tag-btn .ar{position:absolute;right:20px;top:50%;width:22px;height:1px;background:currentColor;color:var(--ink)}
+.tag-btn .ar::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;rotate:45deg}
+.tag-btn .t{padding-right:2.6em}
+.tag-btn.primary{background:#4b6372}
+.tag-btn.primary .t{color:#f7f3e8}
+.tag-btn.primary .ar{color:#f7f3e8}
+.tag-btn.primary::before{content:"";position:absolute;top:-9px;left:16px;width:46px;height:18px;rotate:-6deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.1)}
+.tag-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.tag-btn:active{transform:scale(.98)}
+.tag-btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.hero-btns .tag-btn:nth-child(2){rotate:.6deg}
+.entry .tag-btn{min-width:min(80vw,320px);rotate:-.6deg}
+@media (max-width:599px){ .hero-btns a.tag-btn{width:min(76vw,300px)} }
+@media (orientation:landscape) and (min-width:900px){
+  .hero-text{width:100%;max-width:600px;justify-self:end}
+  .hero-btns{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:12px;width:100%}
+  .hero-btns a.tag-btn{min-width:0;flex:1 1 0;width:auto}
+  .hero-btns .tag-btn .t{font-size:var(--fs-body);padding:.75em 2.4em .75em 1em;letter-spacing:.16em}
+  .hero-btns .tag-btn .ar{right:14px;width:16px}
+}
+/* 電腦、平板橫放，畫面比較矮時：頁首花卡排得緊一點，按鈕不會掉到畫面外 */
+@media (orientation:landscape) and (min-width:900px) and (max-height:820px){
+  .hero-text{padding:28px 32px 26px}
+  .title{font-size:clamp(28px,2.4vw + 10px,44px)}
+  .lead{margin-top:14px;padding-top:14px}
+  .hero-btns{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){ .tag-btn{transition:none} }
+
+/* ── 關於我們：藍灰色卡紙 ── */
+.foot{background:var(--card-blue);color:var(--ink)}
+.foot h3{border-bottom-color:rgba(47,61,71,.3)}
+.foot a{color:var(--ink)}
+.foot .copy{border-top-color:rgba(47,61,71,.3);color:var(--ink-2)}
+</style>
 </head>
 
-<body data-fx-petals="back">
-  <div class="site-bg" aria-hidden="true"></div>
+<body>
 
   <!-- 左上「選單」：和其他頁面同一張圖 -->
   <button class="menu-ico" type="button" aria-label="選單" aria-expanded="false"><span class="mi" aria-hidden="true"></span><span class="ml">選單</span></button>
@@ -544,8 +709,11 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
   <main>
     <!-- ═════ 為什麼是遺憾 ═════ -->
     <section class="sec band-soft" id="entries">
-      <h2 class="reveal" data-t="whyTitle"></h2>
-      <p class="reveal" data-t="why"></p>
+      <div class="why-sheet p-sheet p-torn reveal">
+        <h2 data-t="whyTitle"></h2>
+        <p data-t="why"></p>
+        <span class="p-seal" aria-hidden="true"></span>
+      </div>
     </section>
 
     <!-- ═════ 卡牌怎麼陪你 ═════ -->
@@ -560,11 +728,10 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
       <p class="reveal" data-t="garden"></p>
       <p class="reveal hint" data-t="flipHint"></p>
       <div class="flips" id="flipList"></div>
-      <div class="keeper-say reveal">
+      <div class="keeper-say p-card reveal">
         <img src="images/keeper1.webp" alt="" width="899" height="900" loading="lazy">
         <div class="words">
-          <span class="role" data-t="keeperRole"></span>
-          <span class="tag" data-t="keeperTag"></span>
+          <span class="p-label"><span class="no" data-t="keeperNo"></span><span class="tag nm" data-t="keeperTag"></span><span class="role en" data-t="keeperRole"></span></span>
           <blockquote data-t="keeper"></blockquote>
         </div>
       </div>
@@ -577,7 +744,8 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
       <p class="wall-hint reveal" data-t="wallHint"></p>
       <div class="ifwall" id="ifwall" aria-label="大家寫下的如果"></div>
       <button class="wall-more" id="wallMore" type="button" data-t="wallMore"></button>
-      <div class="write-box reveal">
+      <div class="write-box p-card reveal">
+      <span class="p-seal" aria-hidden="true"></span>
       <h3 data-t="writeTitle"></h3>
       <form class="board-form" id="boardForm" autocomplete="off">
         <label class="hp" aria-hidden="true">請勿填寫<input type="text" name="hp" tabindex="-1"></label>
@@ -653,19 +821,13 @@ document.querySelectorAll('[data-t]').forEach(el => { const v = get(el.dataset.t
 document.querySelector('.hero .sub').innerHTML = TEXT.sub.split('｜').map(p => `<span class="nw">${p}</span>`).join('<span class="bar">｜</span>');
 
 /* 頁首兩個圖片按鈕 */
-$('#heroBtns').innerHTML = TEXT.heroBtns.map(b => `
-  <a href="${b.href}" aria-label="${b.label}">
-    <img src="${b.img}" alt="" width="1200" height="375" onerror="this.parentElement.classList.add('is-empty')">
-    <span class="fallback">${b.label}</span>
-  </a>`).join('');
+$('#heroBtns').innerHTML = TEXT.heroBtns.map((b, i) => `
+  <a class="tag-btn${i ? '' : ' primary'}" href="${b.href}" aria-label="${b.label}"><span class="t">${b.text || b.label}</span><span class="ar" aria-hidden="true"></span></a>`).join('');
 
 /* 購買卡牌 */
 const sh = TEXT.shop;
 $('#shopEntry').innerHTML = `
-  <a href="${sh.href}" aria-label="${sh.name}">
-    <img src="${sh.img}" alt="" width="1200" height="375" loading="lazy" onerror="this.parentElement.classList.add('is-empty')">
-    <span class="fallback">${sh.name}</span>
-  </a>
+  <a class="tag-btn" href="${sh.href}" aria-label="${sh.name}"><span class="t">${sh.name}</span><span class="ar" aria-hidden="true"></span></a>
   <p>${sh.note}</p>`;
 
 /* 左上選單 */
@@ -680,12 +842,15 @@ $('#siteMenu').innerHTML = TEXT.menuGroups.map((g, gi) => {
 $('#stepList').innerHTML = TEXT.steps.map(s => `<li class="reveal"><h3>${s.t}</h3><p>${s.d}</p></li>`).join('');
 
 /* 四朵花：點一下翻面，再點一次翻回來（鍵盤也可以用） */
+$('#flipList').classList.add('p-line');
 $('#flipList').innerHTML = TEXT.flowers.map(f => `
-  <div class="flip reveal" role="button" tabindex="0" aria-pressed="false" aria-label="${f.name}｜${f.theme}，點一下看主題介紹">
+  <div class="flip p-pin reveal${f.tone === 'blue' ? ' blue' : ''}" role="button" tabindex="0" aria-pressed="false" aria-label="${f.name}｜${f.theme}，點一下看主題介紹">
     <span class="in">
       <span class="face front">
+        <span class="p-label"><span class="no">${f.no || ''}</span><span class="nm">${f.name}</span><span class="en">${f.en || ''}</span></span>
+        <span class="p-arrow" aria-hidden="true"></span>
         <img src="${f.img}" alt="" width="1000" height="1000" loading="lazy">
-        <span class="nm">${f.name}</span><span class="th">${f.theme}</span>
+        <span class="p-sticky th">${f.theme}${f.themeEn ? `<small>${f.themeEn}</small>` : ''}</span>
       </span>
       <span class="face back">
         <span class="th">${f.name}｜${f.theme}</span>
@@ -712,8 +877,9 @@ document.querySelectorAll('.flip').forEach(b => {
 });
 
 /* 打卡相框 */
+$('#frameList').classList.add('p-line');
 $('#frameList').innerHTML = TEXT.frames.map((n, i) => `
-  <a href="photo.html?f=${i + 1}" aria-label="用${n}相框拍照"><img src="images/frames/thumb${i + 1}.webp" alt="" width="270" height="480" loading="lazy"
+  <a class="p-pin" href="photo.html?f=${i + 1}" aria-label="用${n}相框拍照"><img src="images/frames/thumb${i + 1}.webp" alt="" width="270" height="480" loading="lazy"
      onerror="if(this.src.indexOf('thumb')>-1)this.src='images/frames/frame${i + 1}.webp';else this.classList.add('missing')"><span>${n}</span></a>`).join('');
 
 /* 其他圖片讀不到時留白 */

@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════════════════════════
+   《遺落成華》v7 全站「紙張風」樣式（參考 IG 圖：方格紙、花卡標本卡、
+   木夾子與麻繩、黃色便利貼、撕邊橫線紙、紙膠帶、蠟封章）
+   用法：每頁在 site-bg.css 後面加 <link rel="stylesheet" href="site-paper.css">
+   顏色、字級都集中在下面 :root，改這裡就會整站一起變
+   效能：全部是靜態 CSS（不用模糊濾鏡、不用一直跑的動畫）
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  /* 紙與墨 */
+  --paper:#e5edf2;          /* 方格紙底色（淺藍） */
+  --grid:rgba(112,146,168,.17);   /* 方格線 */
+  --grid-size:22px;
+  --card:#eaeff1;           /* 淺色花卡 */
+  --card-blue:#b8c6cd;      /* 藍灰花卡 */
+  --sheet:#fbfbf8;          /* 白色橫線紙 */
+  --rule:rgba(122,152,176,.32);   /* 橫線紙的線 */
+  --sticky:#ebdf9a;         /* 黃色便利貼 */
+  --sticky-ink:#5b84a0;     /* 便利貼上的藍色字 */
+  --ink:#2f3d47;            /* 標題墨色 */
+  --ink-2:#44545f;          /* 內文墨色 */
+  --ink-3:#6b7c86;          /* 次要文字 */
+  --accent:#a85a54;         /* 紅色重點字（此刻） */
+  --string:#8b7562;         /* 麻繩 */
+  --pin:#d8c19d;            /* 木夾子 */
+  --pin-dark:#b59c76;
+  --seal:#8a7d72;           /* 蠟封章 */
+  --tape:rgba(255,255,255,.62);   /* 紙膠帶 */
+  --shadow:0 1px 2px rgba(47,61,71,.08),0 8px 18px -6px rgba(47,61,71,.18);
+  --shadow-lift:0 2px 4px rgba(47,61,71,.10),0 14px 26px -8px rgba(47,61,71,.24);
+  --radius:3px;
+  --sans:"Rounded","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --serif:"FYSong","Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;
+  --track:.12em;            /* 標題字距 */
+}
+
+/* ── 方格紙底（不再用雲朵天空） ── */
+html{background:var(--paper)}
+body{background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:var(--grid-size) var(--grid-size);background-position:-1px -1px}
+.site-bg{display:none!important}
+
+/* ── 選單：像花卡上的標籤框 ── */
+.menu-ico{border-radius:var(--radius);background:var(--card);border:1px solid rgba(47,61,71,.32);color:var(--ink);box-shadow:var(--shadow);letter-spacing:.24em}
+.menu-ico:hover,.menu-ico[aria-expanded="true"]{background:#fff}
+.site-menu,#menu,#cmenu{border-radius:var(--radius);background:var(--sheet);border:1px solid rgba(47,61,71,.2);box-shadow:var(--shadow-lift)}
+.site-menu a,#menu a,#menu button,#cmenu button{color:var(--ink)}
+.site-menu .mh{color:var(--ink-3)}
+
+/* ═════════════ 共用元件 ═════════════ */
+
+/* 花卡（標本卡）：淺色或藍灰色的卡紙 */
+.p-card{position:relative;background:var(--card);box-shadow:var(--shadow);border-radius:2px}
+.p-card.blue{background:var(--card-blue)}
+
+/* 標籤框：NO. 1004／櫻花／Cherry blossoms */
+.p-label{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 12px 7px;border:1px solid rgba(47,61,71,.55);
+  font-family:var(--serif);color:var(--ink);text-align:left;line-height:1.25}
+.p-label .no{font-size:max(11px,.62em);letter-spacing:.14em;color:var(--ink-2)}
+.p-label .nm{font-size:1em;letter-spacing:.12em}
+.p-label .en{font-size:max(11px,.62em);letter-spacing:.14em;color:var(--ink-2)}
+
+/* 黃色便利貼 */
+.p-sticky{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.6em 1em .7em;
+  background:var(--sticky);color:var(--sticky-ink);font-family:var(--serif);letter-spacing:.16em;line-height:1.3;
+  box-shadow:0 1px 1px rgba(47,61,71,.06),0 6px 10px -5px rgba(47,61,71,.28);border-radius:2px 2px 2px 14px/2px 2px 2px 10px}
+.p-sticky small{font-size:.62em;letter-spacing:.14em;opacity:.9}
+/* 便利貼上方一定貼一小段紙膠帶 */
+.p-sticky::before{content:"";position:absolute;top:-8px;left:50%;width:42px;height:15px;margin-left:-21px;rotate:3deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.1)}
+
+/* 紙膠帶：半透明白色膠帶（放在元素上方中間） */
+.p-tape::before{content:"";position:absolute;z-index:2;top:-9px;left:50%;width:68px;height:20px;margin-left:-34px;rotate:-3deg;
+  background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.08);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3px,#000 calc(100% - 3px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3px,#000 calc(100% - 3px),transparent 100%)}
+
+/* 撕邊橫線紙：上緣是撕開的鋸齒，紙上有淡藍橫線 */
+.p-sheet{position:relative;background-color:var(--sheet);
+  background-image:repeating-linear-gradient(transparent 0 calc(var(--lh,2em) - 1px),var(--rule) calc(var(--lh,2em) - 1px) var(--lh,2em));
+  box-shadow:var(--shadow)}
+.p-torn{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8' viewBox='0 0 36 8'%3E%3Cpath d='M0 8V4l3-2 4 3 4-4 5 3 4-3 4 4 4-2 4 3 4-3v8z'/%3E%3C/svg%3E") top left/36px 8px repeat-x,
+                  linear-gradient(#000,#000) 0 7px/100% calc(100% - 7px) no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8' viewBox='0 0 36 8'%3E%3Cpath d='M0 8V4l3-2 4 3 4-4 5 3 4-3 4 4 4-2 4 3 4-3v8z'/%3E%3C/svg%3E") top left/36px 8px repeat-x,
+                  linear-gradient(#000,#000) 0 7px/100% calc(100% - 7px) no-repeat}
+
+/* 蠟封章 */
+.p-seal{display:block;width:56px;height:56px;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23574c45' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M14 28c4-6 8-11 13-15'/%3E%3Cpath d='M18 22c-3-1-5-3-5-6 3 0 5 2 5 6zM21 18c-1-3 0-6 2-8 1 3 0 6-2 8zM22 21c3 1 6 0 8-2-3-1-6 0-8 2zM25 16c3 0 5-2 6-4-3 0-5 2-6 4z'/%3E%3C/svg%3E") center/62% no-repeat,
+    radial-gradient(circle at 38% 32%,#b2a59a 0,#94877c 38%,#7c7067 70%,#6c615a 100%);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.1),inset 0 0 0 6px rgba(60,52,47,.25),0 3px 6px rgba(47,61,71,.3)}
+
+/* 麻繩＋木夾子：.p-line 放在一排卡片外層，卡片加 .p-pin */
+.p-line{position:relative}
+.p-line::before{content:"";position:absolute;left:-6vw;right:-6vw;top:-6px;height:22px;pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q200 22 400 3' fill='none' stroke='%238b7562' stroke-width='1.6'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.p-pin::after{content:"";position:absolute;z-index:3;top:-14px;left:50%;width:13px;height:34px;margin-left:-6px;rotate:4deg;border-radius:2px;
+  background:linear-gradient(90deg,var(--pin-dark) 0,var(--pin) 22%,#e7d3b2 50%,var(--pin) 78%,var(--pin-dark) 100%);
+  box-shadow:0 2px 3px rgba(47,61,71,.25);
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 46% no-repeat,linear-gradient(#000,#000) 0 100%/100% 50% no-repeat;
+          mask:linear-gradient(#000,#000) 0 0/100% 46% no-repeat,linear-gradient(#000,#000) 0 100%/100% 50% no-repeat}
+
+/* 箭頭細線（花卡上的直線箭頭） */
+.p-arrow{position:relative;width:1px;background:rgba(47,61,71,.6)}
+.p-arrow::after{content:"";position:absolute;bottom:0;left:-4px;width:8px;height:8px;border-right:1px solid rgba(47,61,71,.6);border-bottom:1px solid rgba(47,61,71,.6);rotate:45deg}
+
+/* 主要按鈕：深墨藍的紙標籤 */
+.p-btn,.btn-main{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.8em 2em;border:0;border-radius:var(--radius);
+  background:#4b6372;color:#f7f3e8;font-family:var(--sans);font-weight:500;letter-spacing:.2em;text-decoration:none;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 14px -6px rgba(47,61,71,.45);transition:transform .18s,background-color .18s}
+.p-btn:hover,.btn-main:hover{background:#3f5664;transform:translateY(-2px);filter:none}
+.p-btn:active,.btn-main:active{transform:scale(.98)}
+
+/* 減少動態 */
+@media (prefers-reduced-motion:reduce){ .p-btn,.btn-main{transition:none} }

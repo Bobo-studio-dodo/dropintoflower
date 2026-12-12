@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#789aa9">
+<meta name="theme-color" content="#e5edf2">
 <title>遺落成華｜小故事</title>
 
 <!--
@@ -17,7 +17,7 @@
   信箱      mailbox2（有信）、mailbox（取出信後的空信箱）
   信封      letter-close、letter-open（1000×1000；小知從信封開口探出頭）
   小知      keeper1
-  花園背景  用全站的雲朵天空（site-bg.css）＋下方綠色草地（CSS 畫的 .meadow），不用圖
+  背景      v7 紙張風：方格紙底（site-paper.css），不用圖
   花朵      flower1 洋甘菊、flower2 桔梗花、flower3 繡球花、flower4 櫻花（正方形）、bud-seed 種子；五個一樣大，手機直放 3＋2 兩排、橫放一排
             「看過」「微亮」不用另外畫，用程式調整亮度與光暈
   介紹卡圖  flower1～flower4（正方形，網頁版 1000×1000）
@@ -325,6 +325,7 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
   }
 </style>
 <link rel="stylesheet" href="site-bg.css?v=1212a">
+<link rel="stylesheet" href="site-paper.css?v=1212b">
 
 <style id="type-scale">
 /* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
@@ -340,11 +341,125 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
 .cue{font-size:var(--fs-body)}
 #talk-name{font-size:var(--fs-small)}
 </style>
+
+<style id="paper">
+/* ═══════════════════════════════════════════════════════════════
+   v7 紙張風（小故事）：方格紙底、白紙對話框、花卡介紹卡、便利貼引導、蠟封信紙
+   共用的顏色與元件在 site-paper.css；這段只放小故事自己的樣式
+   ═══════════════════════════════════════════════════════════════ */
+:root{--glow:none;--hair:rgba(47,61,71,.22);--night:var(--paper);--deep:#4b6372;--cream:#f7f3e8}
+body{background-color:var(--paper)}
+.meadow{display:none}
+#curtain{background:var(--paper)}
+
+/* 引導文字（取出信件、簽名收下…）：一張貼了紙膠帶的便利貼＋小箭頭 */
+.cue{padding:.3em .8em .35em;background:var(--sticky);color:var(--sticky-ink);text-shadow:none;border-radius:2px 2px 2px 12px/2px 2px 2px 9px;
+  box-shadow:0 6px 10px -5px rgba(47,61,71,.35);font-family:var(--serif);letter-spacing:.14em}
+.cue::before{content:"";position:absolute;top:-8px;left:50%;width:40px;height:14px;margin-left:-20px;rotate:-3deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.1)}
+.cue::after{position:absolute;top:100%;left:50%;margin:4px 0 0 -8px;border-left-width:8px;border-right-width:8px;border-top:11px solid var(--ink);filter:none}
+.cue-below .cue::after{top:auto;bottom:100%;margin:0 0 4px -8px;border-top:0;border-bottom:11px solid var(--ink)}
+.cue-below .cue::before{top:auto;bottom:-8px}
+.glow{filter:drop-shadow(0 6px 12px rgba(47,61,71,.22))}
+#mailbox img,#letter .env{filter:drop-shadow(0 8px 12px rgba(47,61,71,.2))}
+#pickTip{color:var(--ink);text-shadow:none;font-family:var(--serif)}
+#gkeeper img,#in-pic img{filter:drop-shadow(0 4px 8px rgba(47,61,71,.18))}
+.bud img{filter:grayscale(.55) brightness(.96) contrast(.92)}
+#feather img{filter:drop-shadow(0 2px 4px rgba(47,61,71,.25))}
+/* 花園：每朵花放在一張小花卡上，用紙膠帶貼著（像 IG 的花卡牆） */
+.bud{padding:9%;background:var(--card);border-radius:2px;box-shadow:var(--shadow)}
+#b2,#b3{background:var(--card-blue)}
+.bud::after{content:"";position:absolute;top:-8px;left:50%;width:42%;height:14px;margin-left:-21%;rotate:-4deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.1)}
+.bud.lit::before{inset:-10%;border-radius:8px}
+.bud.dim{opacity:.55}
+.ctrl button:focus-visible{outline:1px solid rgba(47,61,71,.45);outline-offset:2px}
+
+/* 選單旁的按鈕：音樂、跳過 */
+#music-btn{background:var(--card);border:1px solid rgba(47,61,71,.32);color:var(--ink);box-shadow:var(--shadow)}
+#skip{background:var(--card);border:1px solid rgba(47,61,71,.32);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow)}
+#skip:hover{background:#fff}
+
+/* 對話框：撕邊的白色橫線紙，名字寫在標籤框裡 */
+#talk{--lh:1.7em;background-color:var(--sheet);
+  background-image:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh));background-position:0 calc(.5em + 2px);
+  border:0;border-radius:0;color:var(--ink);text-shadow:none;box-shadow:var(--shadow-lift);padding:.9em 1.1em .45em}
+#talk-name{align-self:flex-start;padding:2px 10px 3px;margin:0 0 4px;border:1px solid rgba(47,61,71,.5);background:var(--sheet);color:var(--ink);font-family:var(--serif);letter-spacing:.24em;line-height:1.3}
+.ctrl button{color:var(--ink-2);opacity:.85}
+
+/* 按鈕：深墨藍紙標籤／白紙標籤 */
+#choices button,.big,#cchoices button{background:#4b6372;color:#f7f3e8;border:0;border-radius:var(--radius);box-shadow:0 6px 14px -6px rgba(47,61,71,.45);text-shadow:none;letter-spacing:.16em}
+#choices button + button,.big.light,#cchoices button + button{background:var(--sheet);color:var(--ink);border:0;box-shadow:var(--shadow);text-shadow:none}
+#choices button:hover,.big:hover,#cchoices button:hover{filter:none;transform:translateY(-1px)}
+.big:focus-visible,.link:focus-visible,#choices button:focus-visible,#cchoices button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* 彈出畫面：淡淡蓋一層紙色，上面放一張紙 */
+.ov,#cchoices{background:rgba(229,237,242,.9)}
+.mbox,.cbox{position:relative;background:var(--sheet);color:var(--ink);text-shadow:none;border-radius:2px;box-shadow:var(--shadow-lift)}
+.cbox .small,#intro h3,#in-one,#in-lang,.fb h3{color:var(--ink)}
+.cbox .small{color:var(--ink-3);opacity:1}
+#in-lang,.fb{border-color:var(--hair)!important}
+.link{color:var(--ink-2);text-shadow:none}
+.mbox input,.fbtext{background:#fff;border:0;border-bottom:1px solid rgba(47,61,71,.4);border-radius:0;color:var(--ink)}
+.mbox input::placeholder,.fbtext::placeholder{color:var(--ink-3)}
+.fbtext{border:1px solid rgba(47,61,71,.22)}
+.mbox input:focus,.fbtext:focus{outline:2px solid var(--ink);outline-offset:2px}
+#err{color:var(--accent)}
+#cchoices .cq{color:var(--ink);text-shadow:none;font-family:var(--serif)}
+#cchoices button.back{color:var(--ink-2)}
+
+/* 簽名信：一張信紙，右上蓋蠟封 */
+.mbox{--lh:2em;padding-top:34px;background-image:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh))}
+.mbox .p-seal,#endbox .p-seal{position:absolute;top:-22px;right:20px;width:50px;height:50px}
+.mbox h3{color:var(--ink)}
+
+/* 花朵介紹卡：IG 花卡（左上標籤框、紙膠帶） */
+#intro .cbox{background:var(--card);padding-top:26px}
+#intro .cbox::before{content:"";position:absolute;top:-10px;left:50%;width:76px;height:20px;margin-left:-38px;rotate:-2deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.08)}
+#in-label{position:absolute;top:18px;left:18px;font-size:max(14px,calc(var(--em) * .62));z-index:1}
+#in-label .no,#in-label .en{font-size:1em}
+#intro h3{font-weight:normal;letter-spacing:.14em}
+#in-lang{color:var(--ink-2)}
+#in-text{color:var(--ink-2)}
+
+/* 羽毛書寫卡 */
+#note .nbox{background:var(--sheet);border-radius:2px;box-shadow:var(--shadow-lift);position:relative}
+#note .nbox::before{content:"";position:absolute;top:-10px;left:50%;width:76px;height:20px;margin-left:-38px;rotate:2deg;background:var(--tape);box-shadow:0 1px 2px rgba(47,61,71,.08)}
+#note-q{color:var(--ink)}
+#note .paper{border-radius:2px;border:1px solid rgba(47,61,71,.16);box-shadow:none}
+#note-txt{color:var(--ink)}
+#note-tip{color:var(--ink-3)}
+#note .big{background:#4b6372;color:#f7f3e8;box-shadow:0 6px 14px -6px rgba(47,61,71,.45)}
+#note .big.light{background:var(--sheet);color:var(--ink);border:0;box-shadow:var(--shadow)}
+
+/* 實體體驗卡牌、結尾 */
+#onsite img.ill{filter:drop-shadow(0 4px 8px rgba(47,61,71,.2))}
+.staff{color:var(--ink-3)}
+.staff button{border:1px solid rgba(47,61,71,.35);color:var(--ink-2);border-radius:var(--radius)}
+#endbox .cbox{padding-top:40px}
+#endbox .p-seal{top:12px;right:14px;width:44px;height:44px}
+/* 彈出畫面避開上方的選單與音樂按鈕 */
+.ov{padding:calc(env(safe-area-inset-top) + 70px) 16px calc(env(safe-area-inset-bottom) + 16px)}
+.cbox{max-height:calc(100svh - 96px - env(safe-area-inset-top))}
+#endbox .cbox p.verse{font-family:var(--serif);color:var(--ink)}
+
+/* 花園：像書本裡的一頁植物圖鑑（雙線頁框、相角貼著的標本圖版、圖說寫花名與編號） */
+#garden{--slot:min(26vw,calc(var(--sh) * .3));padding:clamp(16px,3vw,30px) clamp(14px,2.6vw,28px);background:var(--sheet);border-radius:2px;
+  box-shadow:inset 0 0 0 7px var(--sheet),inset 0 0 0 8px rgba(47,61,71,.4),inset 0 0 0 10px var(--sheet),inset 0 0 0 11px rgba(47,61,71,.18),var(--shadow-lift)}
+@media (min-aspect-ratio:1/1){ #garden{--slot:min(15vw,calc(var(--sh) * .44))} }
+#garden .bud{flex-direction:column;justify-content:space-between;align-items:center;gap:4%;padding:12% 7% 6%;border:1px solid rgba(47,61,71,.22);box-shadow:none;
+  background:linear-gradient(135deg,var(--card-blue) 0 9px,transparent 9px) left top/18px 18px no-repeat,
+    linear-gradient(225deg,var(--card-blue) 0 9px,transparent 9px) right top/18px 18px no-repeat,
+    linear-gradient(45deg,var(--card-blue) 0 9px,transparent 9px) left bottom/18px 18px no-repeat,
+    linear-gradient(315deg,var(--card-blue) 0 9px,transparent 9px) right bottom/18px 18px no-repeat,#fff}
+#garden .bud::after{display:none}
+#garden .bud img{flex:1 1 0;min-height:0;width:100%;max-height:none;object-fit:contain}
+#garden .bud .no{position:absolute;top:5px;left:0;right:0;text-align:center;font-family:var(--serif);font-size:clamp(9px,calc(var(--slot) * .065),11px);letter-spacing:.14em;color:var(--ink-3);line-height:1}
+#garden .bud .cap{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;padding-top:3px;border-top:1px solid var(--hair);font-family:var(--serif);color:var(--ink);line-height:1.25}
+#garden .bud .cap .nm{font-size:clamp(12px,calc(var(--slot) * .1),16px);letter-spacing:.14em}
+#garden .bud .cap .en{font-size:clamp(10px,calc(var(--slot) * .07),12px);font-style:italic;letter-spacing:.04em;color:var(--ink-3);white-space:nowrap}
+</style>
 </head>
 
 <body>
-<div class="site-bg" aria-hidden="true"></div>
-<div class="meadow" aria-hidden="true"></div>
 <main>
   <!-- 第一段：寄給你的信 -->
   <section class="stage" id="s1">
@@ -363,12 +478,12 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
   <section class="stage hid" id="s2">
     <div class="wall" id="garden">
       <div class="it" id="gkeeper"><img src="images/keeper1.webp" alt="" onerror="imgMiss(this)"></div>
-      <button class="it bud" id="b1" type="button" data-n="1" aria-label="洋甘菊"><img src="images/flower1.webp" alt="" onerror="imgMiss(this)"></button>
-      <button class="it bud" id="b2" type="button" data-n="2" aria-label="桔梗花"><img src="images/flower2.webp" alt="" onerror="imgMiss(this)"></button>
-      <button class="it bud" id="b3" type="button" data-n="3" aria-label="繡球花"><img src="images/flower3.webp" alt="" onerror="imgMiss(this)"></button>
-      <button class="it bud" id="b4" type="button" data-n="4" aria-label="櫻花"><img src="images/flower4.webp" alt="" onerror="imgMiss(this)"></button>
-      <button class="it bud" id="b5" type="button" data-n="5" aria-label="種子"><img src="images/bud-seed.webp" alt="" onerror="imgMiss(this)"></button>
-      <p id="pickTip" class="hid">點一朵花，看看它連著哪一種課題</p>
+      <button class="it bud" id="b1" type="button" data-n="1" aria-label="洋甘菊"><img src="images/flower1.webp" alt="" onerror="imgMiss(this)"><span class="no" aria-hidden="true">NO. 3005</span><span class="cap" aria-hidden="true"><span class="nm">洋甘菊</span><span class="en">Chamomile</span></span></button>
+      <button class="it bud" id="b2" type="button" data-n="2" aria-label="桔梗花"><img src="images/flower2.webp" alt="" onerror="imgMiss(this)"><span class="no" aria-hidden="true">NO. 7009</span><span class="cap" aria-hidden="true"><span class="nm">桔梗花</span><span class="en">Balloon Flower</span></span></button>
+      <button class="it bud" id="b3" type="button" data-n="3" aria-label="繡球花"><img src="images/flower3.webp" alt="" onerror="imgMiss(this)"><span class="no" aria-hidden="true">NO. 5006</span><span class="cap" aria-hidden="true"><span class="nm">繡球花</span><span class="en">Hydrangea</span></span></button>
+      <button class="it bud" id="b4" type="button" data-n="4" aria-label="櫻花"><img src="images/flower4.webp" alt="" onerror="imgMiss(this)"><span class="no" aria-hidden="true">NO. 1004</span><span class="cap" aria-hidden="true"><span class="nm">櫻花</span><span class="en">Cherry blossoms</span></span></button>
+      <button class="it bud" id="b5" type="button" data-n="5" aria-label="種子"><img src="images/bud-seed.webp" alt="" onerror="imgMiss(this)"><span class="cap" aria-hidden="true"><span class="nm">種子</span></span></button>
+      <p id="pickTip" class="hid">點選感興趣的花卉</p>
     </div>
   </section>
 </main>
@@ -400,6 +515,7 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
 <!-- 簽名收下信 -->
 <div id="modal" class="ov hid">
   <div class="mbox">
+    <span class="p-seal" aria-hidden="true"></span>
     <h3>這封信是寄給你的<br>簽上名字收下它吧</h3>
     <input id="inp" type="text" maxlength="20" placeholder="請輸入名字" autocomplete="off" enterkeyhint="done" aria-label="名字">
     <div id="err" role="alert"></div>
@@ -410,6 +526,7 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
 <!-- 花苞介紹卡 -->
 <div id="intro" class="ov hid" role="dialog" aria-modal="true" aria-labelledby="in-title">
   <div class="cbox">
+    <span class="p-label hid" id="in-label"><span class="no" id="in-num"></span><span class="en" id="in-en"></span></span>
     <div id="in-pic"><img id="in-img" alt="" onload="imgOk(this)" onerror="imgMiss(this)"></div>
     <h3 id="in-title"></h3>
     <p id="in-one"></p>
@@ -449,8 +566,9 @@ h1,h2,h3{font-family:var(--font-title);font-weight:normal}
 </div>
 
 <!-- 結尾 -->
-<div id="endbox" class="ov hid" data-fx-petals="front" role="dialog" aria-modal="true">
+<div id="endbox" class="ov hid" role="dialog" aria-modal="true">
   <div class="cbox">
+    <span class="p-seal" aria-hidden="true"></span>
     <!-- 小知的結尾：不用逗號，一個短句一行 -->
     <p class="verse">無論你現在心裡是否帶著遺憾<br>都謝謝你今天的到來。</p>
     <p class="verse">如果可以<br>願你能坦然地放下曾經那些「如果」。<br>過去不必被修補得完美無憾<br>把感受放回現在<br>此刻正讀著這段話的你<br>就已經值得被好好肯定。</p>
@@ -515,13 +633,14 @@ const END_GIFT_SKIP = '我們在現場準備了一份神秘小禮物，出示這
 
 /* ✏️ 介紹卡：花名｜主題、一句話、花語、介紹文字 */
 const INTRO = {
-  1: { theme: '友情', title: '洋甘菊｜友情', one: '和朋友之間的交集', lang: '喜悅、幸福、純粹的友誼與陽光般的正能量',
+  // no、en：介紹卡左上的花卡標籤（取自 IG 花卡；空白＝不顯示）
+  1: { no: 'NO. 3005', en: 'Chamomile', theme: '友情', title: '洋甘菊｜友情', one: '和朋友之間的交集', lang: '喜悅、幸福、純粹的友誼與陽光般的正能量',
        img: 'flower1', text: '有些遺憾，是不知如何好好說話的爭執，或用錯了力道的討好；我們在倔強與沉默裡漸行漸遠，把想珍惜的夥伴，過成了再也回不去的曾經。' },
-  2: { theme: '愛情', title: '桔梗花｜愛情', one: '與一個人守護永恆的愛與真誠不變的情感', lang: '永恆的愛',
+  2: { no: 'NO. 7009', en: 'Balloon Flower', theme: '愛情', title: '桔梗花｜愛情', one: '與一個人守護永恆的愛與真誠不變的情感', lang: '永恆的愛',
        img: 'flower2', text: '有些遺憾，是錯把執念當成深愛，或太用力把愛變成了束縛；在不懂愛的歲月裡互相消磨，等到終於學會廣闊的溫柔，那個最想牽的手，早已走散在時光裡。' },
-  3: { theme: '未來規劃', title: '繡球花｜未來規劃', one: '那時對未來工作和課業的規劃', lang: '凝聚在一起的希望',
+  3: { no: 'NO. 5006', en: 'Hydrangea', theme: '未來規劃', title: '繡球花｜未來規劃', one: '那時對未來工作和課業的規劃', lang: '凝聚在一起的希望',
        img: 'flower3', text: '有些遺憾，是因害怕犯錯而不敢啟程，或是順應了所有人的期待卻唯獨忘記了自己；在不斷的妥協與猶豫裡，發現最痛的，是悄悄的弄丟了心中念想的遠方。' },
-  4: { theme: '財務管理', title: '櫻花｜財務管理', one: '象徵富裕的財富與生活中取捨的智慧', lang: '豐收、繁榮與好運',
+  4: { no: 'NO. 1004', en: 'Cherry blossoms', theme: '財務管理', title: '櫻花｜財務管理', one: '象徵富裕的財富與生活中取捨的智慧', lang: '豐收、繁榮與好運',
        img: 'flower4', text: '有些遺憾，是想過得更好卻踩進了盲目的泥淖，或是衝動購物來粉飾焦慮；我們用錯了經營生活的方式，直到自由被現實套牢，才懂得代價有多沉重。' },
   5: { theme: '其他', title: '種子｜其他', one: '未知花朵', lang: '',
        img: 'bud-seed', text: '你的遺憾尚未被我們所發掘，看來是一個特別的經驗，就讓我們從共通的因素卡開始，一起慢慢看清它吧。' }
@@ -722,6 +841,7 @@ function openIntro(n) {
   $('#in-pic').classList.remove('empty');
   $('#in-img').src = 'images/' + d.img + '.webp';
   $('#in-title').textContent = d.title; $('#in-one').textContent = d.one;
+  $('#in-num').textContent = d.no || ''; $('#in-en').textContent = d.en || ''; show($('#in-label'), !!(d.no || d.en));
   $('#in-lang').textContent = d.lang ? '花語：' + d.lang : ''; show($('#in-lang'), !!d.lang);
   $('#in-text').textContent = d.text;
   $('#in-yes').textContent = n === 5 ? BTN_PICK_SEED : BTN_PICK;      // 種子用「顆」
