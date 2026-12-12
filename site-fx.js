@@ -14,7 +14,8 @@ const FX = {
   petals: 9,              // 花瓣羽毛數量（手機），平板電腦會依畫面大小多一點，最多 14
   featherRatio: .3,       // 其中羽毛的比例
   petalColors: ['#f0c4cc','#f5d3d0','#f9e2d8','#e9bfc9'],
-  glowColor: '255,255,255'
+  glowColor: '255,255,255',
+  petalFps: 30            // 花瓣羽毛每秒畫幾次（30 就很順，又比 60 省一半效能）
 };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
@@ -23,7 +24,7 @@ const root = document.documentElement;
 const css = `
 html.fx-out body{opacity:0!important;transition:opacity ${FX.fadeMs}ms ease}
 .fx-glow{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;z-index:9999;
-  background:radial-gradient(circle,rgba(${FX.glowColor},.85) 0,rgba(${FX.glowColor},.45) 35%,rgba(${FX.glowColor},0) 70%);mix-blend-mode:screen}
+  background:radial-gradient(circle,rgba(${FX.glowColor},.85) 0,rgba(${FX.glowColor},.45) 35%,rgba(${FX.glowColor},0) 70%)}
 .fx-petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .fx-petals.on{opacity:1}
 .fx-petals.back{z-index:-1}.fx-petals.front{z-index:9000}
@@ -60,6 +61,13 @@ if (menuBtn && menuBox){
   document.addEventListener('click', () => set(false));
 }
 
+/* ══ 捲動中：加上 html.fx-scrolling，讓雲、花瓣、紙條在捲動時先暫停，滑起來更順 ══ */
+let scrollT = 0;
+addEventListener('scroll', () => {
+  if (!root.classList.contains('fx-scrolling')) root.classList.add('fx-scrolling');
+  clearTimeout(scrollT); scrollT = setTimeout(() => root.classList.remove('fx-scrolling'), 180);
+}, {passive:true, capture:true});
+
 /* ══ 2. 觸碰光暈 ══ */
 if (!reduce && Element.prototype.animate){
   document.addEventListener('pointerdown', e => {
@@ -88,7 +96,7 @@ function petals(){
     return layers[kind] = L;
   }
   function size(L){
-    const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+    const d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight;   // 花瓣本來就柔和，解析度 1.5 倍就夠
     L.c.width = w * d; L.c.height = h * d; L.x.setTransform(d,0,0,d,0,0); L.w = w; L.h = h;
     const n = Math.min(14, Math.round(FX.petals * Math.max(1, Math.sqrt(w * h / (390 * 844)))));
     while (L.ps.length < n) L.ps.push(make(L, true));
@@ -99,40 +107,55 @@ function petals(){
     return { f, s, x: Math.random() * L.w, y: anywhere ? Math.random() * L.h : -40,
       vy: (f ? 16 : 22) + Math.random() * 18, sw: 18 + Math.random() * 30, ph: Math.random() * 6.3,
       fr: .4 + Math.random() * .6, rot: Math.random() * 6.3, vr: (Math.random() - .5) * (f ? .5 : 1.4),
-      col: FX.petalColors[Math.random() * FX.petalColors.length | 0], a: f ? .45 : .6 + Math.random() * .3 };
+      col: FX.petalColors[Math.random() * FX.petalColors.length | 0], a: f ? .45 : .6 + Math.random() * .3, img: null };
   }
-  function draw(L, p, t){
-    const x = L.x, flip = Math.cos(t * p.fr * 1.6 + p.ph);
-    x.save(); x.translate(p.x + Math.sin(t * p.fr + p.ph) * p.sw, p.y); x.rotate(p.rot); x.globalAlpha = p.a;
+  /* 效能：花瓣／羽毛的漸層、光暈、濾鏡很耗電，先畫成小圖存起來，之後每一格只要貼圖 */
+  const sprites = {};
+  function sprite(p){
+    if (p.img) return p.img;
+    const key = p.f ? 'f' + Math.round(p.s) : p.col + Math.round(p.s);
+    if (sprites[key]) return p.img = sprites[key];
+    if (p.f && !(feather.complete && feather.naturalWidth)) return null;
+    const s = Math.round(p.s), r = p.f ? feather.naturalHeight / feather.naturalWidth : 1;
+    const pad = 8, w = Math.ceil(p.f ? s : s * 1.6) + pad * 2, h = Math.ceil((p.f ? s * r : s * 1.8) + pad * 2);
+    const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2;
+    const x = c.getContext('2d'); x.scale(2, 2); x.translate(w / 2, h / 2);
     if (p.f){
-      if (feather.complete && feather.naturalWidth){
-        const r = feather.naturalHeight / feather.naturalWidth;
-        x.rotate(Math.sin(t * p.fr + p.ph) * .5); x.scale(.75 + .25 * flip, 1);
-        x.filter = 'brightness(1.9) saturate(.5)';   // 羽毛調淡，像透光的白羽
-        x.shadowColor = 'rgba(255,255,255,.9)'; x.shadowBlur = 6;
-        x.drawImage(feather, -p.s / 2, -p.s * r / 2, p.s, p.s * r);
-      }
+      x.filter = 'brightness(1.9) saturate(.5)';   // 羽毛調淡，像透光的白羽
+      x.shadowColor = 'rgba(255,255,255,.9)'; x.shadowBlur = 6;
+      x.drawImage(feather, -s / 2, -s * r / 2, s, s * r);
     } else {
-      x.scale(Math.max(.15, Math.abs(flip)), 1);
-      const g = x.createRadialGradient(0, -p.s * .2, 0, 0, 0, p.s);
+      const g = x.createRadialGradient(0, -s * .2, 0, 0, 0, s);
       g.addColorStop(0, '#fffaf6'); g.addColorStop(1, p.col);
       x.fillStyle = g; x.shadowColor = 'rgba(255,255,255,.9)'; x.shadowBlur = 5;
-      x.beginPath(); x.moveTo(0, -p.s);
-      x.bezierCurveTo(p.s * .75, -p.s * .55, p.s * .6, p.s * .55, 0, p.s * .8);
-      x.bezierCurveTo(-p.s * .6, p.s * .55, -p.s * .75, -p.s * .55, 0, -p.s);
+      x.beginPath(); x.moveTo(0, -s);
+      x.bezierCurveTo(s * .75, -s * .55, s * .6, s * .55, 0, s * .8);
+      x.bezierCurveTo(-s * .6, s * .55, -s * .75, -s * .55, 0, -s);
       x.fill();
     }
+    return p.img = sprites[key] = {c, w, h};
+  }
+  function draw(L, p, t){
+    const im = sprite(p); if (!im) return;
+    const x = L.x, flip = Math.cos(t * p.fr * 1.6 + p.ph);
+    x.save(); x.translate(p.x + Math.sin(t * p.fr + p.ph) * p.sw, p.y); x.rotate(p.rot); x.globalAlpha = p.a;
+    if (p.f){ x.rotate(Math.sin(t * p.fr + p.ph) * .5); x.scale(.75 + .25 * flip, 1); }
+    else x.scale(Math.max(.15, Math.abs(flip)), 1);
+    x.drawImage(im.c, -im.w / 2, -im.h / 2, im.w, im.h);
     x.restore();
   }
+  const step = 1000 / FX.petalFps;
   function frame(L, now){
     L.raf = 0; if (!L.on) return;
-    const dt = Math.min(.05, (now - (L.last || now)) / 1000), t = now / 1000; L.last = now;
+    L.raf = requestAnimationFrame(n => frame(L, n));
+    if (root.classList.contains('fx-scrolling')){ L.last = now; return; }   // 捲動時先停，不搶效能
+    if (L.last && now - L.last < step - 2) return;                          // 每秒只畫 petalFps 次
+    const dt = Math.min(.08, (now - (L.last || now)) / 1000), t = now / 1000; L.last = now;
     L.x.clearRect(0, 0, L.w, L.h);
     for (let i = 0; i < L.ps.length; i++){
       const p = L.ps[i]; p.y += p.vy * dt; p.rot += p.vr * dt;
       if (p.y > L.h + 50) L.ps[i] = make(L, false); else draw(L, p, t);
     }
-    L.raf = requestAnimationFrame(n => frame(L, n));
   }
   function set(L, on){
     if (on === L.on) return; L.on = on; L.c.classList.toggle('on', on);

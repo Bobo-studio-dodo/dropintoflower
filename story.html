@@ -135,8 +135,11 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
   .bud.chosen{rotate:0deg}
   .bud.chosen img{filter:none;opacity:1}
   .bud.dim{opacity:.45}
-  .bud.lit img{filter:drop-shadow(0 0 10px rgba(255,244,200,.95)) drop-shadow(0 0 26px rgba(255,236,170,.75));animation:lit 2.4s ease-in-out infinite}
-  @keyframes lit{50%{filter:drop-shadow(0 0 16px rgba(255,248,215,1)) drop-shadow(0 0 40px rgba(255,236,170,.9))}}
+  .bud.lit img{filter:drop-shadow(0 0 10px rgba(255,244,200,.95)) drop-shadow(0 0 26px rgba(255,236,170,.75))}
+  /* 效能：亮起的花「呼吸發光」改成後面一圈光暈淡入淡出（不再每一格重算濾鏡） */
+  .bud.lit::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,244,205,.8),rgba(255,236,170,.35) 60%,rgba(255,236,170,0));opacity:.35;animation:lit 2.4s ease-in-out infinite}
+  @keyframes lit{50%{opacity:1}}
   .pick .bud{cursor:pointer}
   .pick .bud:hover{translate:0 -4px}
   #pickTip{grid-area:t;justify-self:center;margin:calc(var(--slot) * .08) 0 0;white-space:nowrap;text-align:center;font-size:max(17px,calc(var(--em) * .8));color:#34505d;
@@ -204,7 +207,7 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
 
   /* ───── 彈出視窗 ───── */
   .ov{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;
-    background:rgba(31,43,49,.5);backdrop-filter:blur(3px)}
+    background:rgba(31,43,49,.6)}
   .mbox,.cbox{width:min(92vw,calc(var(--em) * 22),720px);padding:26px 24px;border-radius:24px;text-align:center}
   .cbox{max-height:92svh;overflow:auto}
   @media (max-width:380px){ .cbox{padding:22px 14px} }
@@ -281,13 +284,13 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
   #cv-ph small{display:block;font-size:.4em;opacity:.8;margin-top:8px}
 
   @media (prefers-reduced-motion:reduce){
-    .glow,.cue,.popin,.bud.lit img{animation:none} .ch.on,#curtain,.bud,.bud img,#peek img,#mailbox{transition:none}
+    .glow,.cue,.popin,.bud.lit img,.bud.lit::before{animation:none} .ch.on,#curtain,.bud,.bud img,#peek img,#mailbox{transition:none}
   }
   /* ═════ 精緻版外觀：不用方框，文字帶光暈（同「點一朵花」那句），背景整片半霧透明 ═════ */
   :root{--glow:0 0 3px rgba(31,43,49,.85),0 0 3px rgba(31,43,49,.85),0 1px 10px rgba(31,43,49,.7);
     --hair:rgba(247,238,208,.38)}                        /* 細線顏色 */
   /* 對話框：半透明霧面，細框線，文字帶光暈 */
-  #talk{background:rgba(44,64,73,.58);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  #talk{background:rgba(44,64,73,.82);          /* 效能：不用霧面模糊 */
     border:1px solid var(--hair);border-radius:18px;box-shadow:0 8px 30px rgba(31,43,49,.18);
     color:var(--cream);text-shadow:var(--glow)}
   #talk-name{color:rgba(247,238,208,.75);letter-spacing:.3em;font-size:.56em}
@@ -297,7 +300,7 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
     border:1px solid rgba(247,238,208,.75);text-shadow:var(--glow)}
   #choices button:hover,.big:hover,#cchoices button:hover{filter:brightness(1.06)}
   /* 彈出畫面：整個螢幕半霧透明，文字直接浮在上面 */
-  .ov,#cchoices{background:rgba(44,64,73,.66);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+  .ov,#cchoices{background:rgba(44,64,73,.84)}
   .mbox,.cbox{background:none;border:0;box-shadow:none;color:var(--cream);text-shadow:var(--glow)}
   .cbox .small,#intro h3,#in-one,#in-lang,.fb h3{color:var(--cream)}
   .cbox .small{opacity:.88}
@@ -321,7 +324,7 @@ function imgMiss(i){                 // 圖片讀不到：顯示佔位框
     #onsite img.ill{max-width:min(60%,380px)}
   }
 </style>
-<link rel="stylesheet" href="site-bg.css?v=1201b">
+<link rel="stylesheet" href="site-bg.css?v=1212a">
 
 <style id="type-scale">
 /* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
@@ -992,6 +995,6 @@ function setupStaff(menuEl, groups, btnPos, panelPos, onOpen){
 store.reset();
 guide(mailbox, '取出信件');
 </script>
-<script src="site-fx.js?v=1119b"></script>
+<script src="site-fx.js?v=1212a"></script>
 </body>
 </html>
