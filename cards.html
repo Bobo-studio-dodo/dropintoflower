@@ -592,7 +592,7 @@ body.noseed .seed::after{content:"";display:block;width:60%;height:75%;margin:12
 .closing::before{background:var(--hairL)!important;width:180px!important}
 </style>
 <link rel="stylesheet" href="site-bg.css?v=1212a">
-<link rel="stylesheet" href="site-paper.css?v=1212b">
+<link rel="stylesheet" href="site-paper.css?v=1214a">
 
 <style id="type-scale">
 /* ═══ 字級統一：對應 site-bg.css 的全站字級表（--fs-…），這段放最後，蓋過上面各自的大小 ═══ */
@@ -993,10 +993,9 @@ const TEXT = {
   recTipPC:  '按下方按鈕即可下載，留下這次的紀錄',
   recSave:   '下載紀錄卡',
   recSkillT: '此次遺憾你收穫的能力是',
-  recFrom:   '來自影響你最深的因素',
   recStateT: '現在的你能夠做到的',
-  recTipT:   '可以繼續練習的方向',
-  recScore:  '花園分數 {n}',
+  recTipT:   '送給你的一個小練習',
+  recScore:  '此次探索收穫的分數 {n}',
   recScoreNote: '分數沒有好壞之分，每個階段都是花園不一樣的樣貌',
   recSign:   '遺落成華｜線上體驗卡牌',
   resGift:     '🎁 帶著這個畫面去找攤主，就能領取一份神秘小禮物喔！',
@@ -1038,121 +1037,145 @@ const COMMON = ['C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11
 const MAX_CHANGE = 5, TOTAL_SEEDS = 10;
 
 /* =========================================================
-   ✏️ 因素卡資料：名稱、對應能力、三個階段的表現（state）與給使用者的小練習（tip）
+   ✏️ 因素卡資料：名稱、對應能力（skill）、期望能力的行為樣貌（goal）、
+      三個階段的表現（state：Level 1／2／3）與給使用者的小練習（tip）
    ========================================================= */
 const FACTORS = {
-  C01:{ name:'時間分配', skill:'珍惜',
-    state:['看見時間的有限性，感受到時間的價值','會將時間留給值得的人事物','全神貫注地享受當下，感受這一切得來不易'],
+  C01:{ name:'時間分配', skill:'珍惜光陰',
+    goal:'時間留給對自己最重要和值得的人事物，不再虛度。',
+    state:['知道時間有限，但未能善用時間分配。','有時能按照規畫完成，但仍需提醒自己別浪費時間。','自在分配時間，全神貫注地享受選擇的一切。'],
     tip:['今天睡前花一分鐘回想：「今天的時間裡，有哪一段讓我覺得很值得？」先從「看見」開始就好。',
          '試著每週為一件重要的人事物「預留」時間，像約會一樣寫進行事曆，不讓它被雜事掩埋。',
          '你已經懂得把時間留給重要的人與事。請記得那些願意陪你一起珍惜時間的人吧！'] },
-  C02:{ name:'資訊落差', skill:'查證',
-    state:['心態上不盲目全盤接收，在心中先留一個理性的問號','尋找不同的資料、詢問他人的看法，主動描繪事實的輪廓','獨立辨別真偽並洞察事實真相'],
+  C02:{ name:'資訊落差', skill:'主動查證',
+    goal:'採取行動或假設前，親自確認事實的習慣。',
+    state:['知道有資訊落差，但仍容易踩在盲區裡。','抱持懷疑，有時能理智嘗試描繪事實。','能主動查證事實真相，獨立思辨再做出決定。'],
     tip:['下次聽到讓你不太清楚的消息時，先在心裡說聲「等等」，給自己一點時間判斷。',
          '接收訊息後，試著找三個不同的來源，或問問立場不同的朋友，把事件拼得更完整。',
          '你已經有辨別真偽的眼光。下次身邊的人在虛實中困住時，也可以溫柔地陪他一起尋找真相。'] },
   C03:{ name:'價值底線', skill:'心理界線',
-    state:['願意回想感到困擾的場景，觀察自己面對事件的情緒反應','面對不舒服的場合，有信心地向他人表達與保衛自我','接受並尊重他人反應，定期反思自身價值觀與需求'],
+    goal:'尊重他人反應，內心穩定地保衛自身價值觀。',
+    state:['仍不太清楚價值觀或底線，容易委屈妥協。','面對不舒服嘗試向他人表達自我界線，但仍感擔憂。','接受並尊重他人反應，定期反思自身價值觀與需求。'],
     tip:['找個安靜的時候，寫下最近一次讓你不舒服的場景，以及當下的感覺。看見它，就是界線的開始。',
          '你能為自己發聲真的好棒！下次說出界線後，試著留意對方的反應和自己的感受，慢慢找到既堅定、又溫和的說法。',
          '每隔一段時間問問自己：「我現在最在乎的是什麼？」讓你的界線跟著你一起長大。'] },
-  C04:{ name:'評斷風險', skill:'承擔決策',
-    state:['看見事物的兩面，理解背後帶來的代價與不確定性','認知結果是來於自己的選擇，不花時間過度指責或逃避','踏實面對結果，允許不完美發生'],
+  C04:{ name:'評斷風險', skill:'風險評估',
+    goal:'推演可能結果，並為各情況做準備。',
+    state:['常盲目前進或退縮，容易責怪或逃避結果。','有時知道經驗背後的代價和限制，但仍有盲點。','能審時度勢，勇於面對結果，也允許不完美發生。'],
     tip:['做決定前，嘗試看看把「最好會怎樣」和「最壞會怎樣」各寫一行。',
          '結果不如預期時，可以問問自己：「我可以怎麼做，能夠讓現在更好？」而不拘泥於「這是誰的錯」，把力氣留給前進的路途！',
          '恭喜你已經能踏實地面對結果。記得，允許不完美發生，也是一種對自己的溫柔，請別過度苛求自己。'] },
   C05:{ name:'相似經驗', skill:'轉化與省思',
-    state:['覺察自己正在面對相似的事件，能夠停下舊有慣性思維','用跟過去不一樣的態度或思維，做出新的抉擇','清醒、踏實地往前走，不會被經驗綁架也不過度依賴'],
+    goal:'能借鑑過去經驗，也針對現在狀況重新思考。',
+    state:['仍被經驗綁住，容易有慣性思維。','有時能用不一樣的思維，做出新的抉擇。','能將過去當作參考而非束縛，清醒、踏實地往前走。'],
     tip:['當你覺得「這好像以前發生過」時，先停下來深呼吸，問問自己：「這次想不想有點不一樣？」',
          '回想上次的做法，挑一個小地方換個方式試試看，新的選擇就從這一小步開始。',
          '經驗是你的地圖，不是你的牢籠。帶著學到的經驗，踏穩腳步走向新的路吧！'] },
   C06:{ name:'沉沒成本', skill:'斷捨離',
-    state:['理智判斷損失已是既定且無法收回的','在不適合時能停止投入，雖然心會痛、會捨不得','注意力在現在與未來，規劃有價值的路'],
+    goal:'能看清現況、放下不甘心，切斷無效的投入與消耗。',
+    state:['知道不該繼續，但仍硬撐在不合適的狀態下。','在不適合時嘗試停止投入，但心會痛、會捨不得。','能坦然放手，把能量放於未來，規劃新的機會。'],
     tip:['試著對自己說：「已經付出的，現在看似消逝了，感到不太舒服。」嘗試接受現在這個不舒服的感受。',
          '捨不得是正常的，可以替要放下的事好好道別，寫下它曾帶給你的意義，不急著要現在釋懷。',
          '你已經把目光放在現在與未來。替接下來的路程，寫下一個真正值得投入的小目標吧！'] },
   C07:{ name:'外界期待', skill:'心理獨立',
-    state:['分辨自己真實擁有的能力和缺陷','接納外在的聲音，但不再全盤活成他人期待的樣貌','把發言權留給自己，保有前進的底氣'],
+    goal:'不把別人的期待與評價當成人生的標準答案。',
+    state:['仍會將外界期待作為自己應該成為的樣貌。','嘗試聽見內心需求，但做出選擇時會擔心讓人失望。','不再活成他人期待的樣貌，平靜做自己人生的掌舵。'],
     tip:['在紙張寫下：「我真的擅長的」和「我還想加強的」。誠實地認識自己，是獨立的第一步。',
          '聽到別人的期待時，可以先說「謝謝你的意見」，再問問自己：「那我自己怎麼想？」',
          '你已經能把發言權留給自己。繼續相信你的步調，這份底氣是你一點一點累積來的。'] },
   C08:{ name:'情緒狀態', skill:'調節情緒',
-    state:['能夠辨別並告訴自己有這些感覺是正常的','透過合適的方法緩解當下不適的感受','理解情緒產生的背後真實需求，找回內心的平靜'],
+    goal:'允許情緒存在，與之共處，有意識地找到調節方法。',
+    state:['知道情緒在理智前，但仍會被它掌控行動。','嘗試不被情緒影響思考模式，但有時仍感到後悔。','接納情緒產生，理解背後真實需求，平靜應對。'],
     tip:['情緒來的時候，試著喊出它的名字：「我現在感到焦慮。」光是說出來，它就會變得更清楚一些。',
          '先準備一個屬於你的「情緒紓壓」方式：一首歌、一條散步路線、一杯熱飲、打掃環境。',
          '下次情緒湧上來時，問問它：「你想告訴我什麼？」聽懂背後的需求，嘗試攤開面對吧！'] },
   C09:{ name:'理想投射', skill:'腳踏實地',
-    state:['不急躁，整理實際已經累積的努力','大目標拆解為可執行的小任務，專注做好當下','享受當下的狀態，將目標與現實連結、穩健推進'],
+    goal:'懷抱期待的同時，仍可以看見現實，腳踏實地的前行。',
+    state:['常忽略眼前的警示，被美好濾鏡蒙蔽。','嘗試腳踏實地盤點資源與障礙，但仍會幻想奇蹟。','在理想與現實中，穩定前行。'],
     tip:['先別急著看終點，回頭列出你已經做到的三件事，你其實比想像中走得更遠。',
          '把大目標切成「這週就能完成」的小任務，一次只專心做好一件。',
          '你已經把夢想和現實連在一起了。在路上也別忘記幫自己撒花，慶祝每一個值得紀念的里程碑。'] },
   C10:{ name:'個性特質', skill:'自我接納',
-    state:['覺察特質帶來的限制與情緒','看見特質的兩面性，用溫柔的語言替代苛責自己','坦然擁抱不完美，踏實與己共處'],
+    goal:'了解自己性格，並能根據當下情勢調整作風。',
+    state:['常因既有的特質帶來觀點限制與情緒反應。','了解特質的兩面性，但有時仍會苛責自己不夠完美。','駕馭自己的特質，靈活應變。'],
     tip:['當你又在責怪自己的個性時，先注意到這個聲音就好，不用急著改變它，或許它也有好的一面呢？',
          '試著替你的特質換個說法，例如「太敏感」也可以是「很細心」，用對好朋友說話的語氣對自己說話。',
          '你已經能坦然擁抱自己的不完美。好好和自己相處，就是內心最穩定的力量。'] },
-  C11:{ name:'溝通誤解', skill:'真誠表達',
-    state:['察覺相處頻率的變動，不急於爭對錯，而是軟化態度','確認心裡真正想表達的是什麼','坦誠表達心聲，溫柔接住情緒和對方的聲音'],
+  C11:{ name:'溝通誤解', skill:'有效溝通',
+    goal:'對同一件事達成理解與共識，而不只是單向把話講完。',
+    state:['常誤以為有共識，雙方因此產生衝突。','換種方式表達真實想法，但有時仍感不對頻。','理解人與人之間存在視角與解讀差異，產生共識。'],
     tip:['感覺彼此溝通的頻率不太一樣時，先放下爭辯誰對誰錯，深呼吸，讓語氣軟下來一點。',
          '開口前先問問自己：「我真正想讓對方知道的是什麼？」把它寫成一句話再說出口。',
          '你已經能真誠地表達，也能接住對方的聲音。繼續保持這份溫柔，關係會越來越安心。'] },
   F01:{ name:'社交壓力', skill:'社交邊界',
-    state:['知道自己正處於討好與內耗，察覺個人底線','說出自己的限制，把別人的情緒與自己的責任分開','相處時能守護界線，心裡保有自己的生活步調'],
+    goal:'訂定自己願意承擔的責任跟邊界。',
+    state:['不清楚自己的界線，常處於討好與內耗下身心疲憊。','嘗試說出心聲，但難把別人的情緒與自己責任分開。','相處時能守護界線，心裡保有自己的生活步調。'],
     tip:['留意自己什麼時候會說出違心的「好啊」。察覺就是守護自己的開始。',
          '練習一句溫和的拒絕：「這次我可能沒辦法，但謝謝你想到我。」別人的情緒不需要全由你負責。',
          '你已經能在友情裡守住界線。保持自己的步調，真正的朋友也會珍惜這樣的你。'] },
   F02:{ name:'期待落差', skill:'接納差異',
-    state:['察覺彼此付出的不對等與失落，在期待落空與自責中感到心力交瘁','練習釐清互動方的相處限制，試著用平常心看待彼此步調的不同','接納彼此的不同與距離，也認可自己的真誠'],
+    goal:'隨著互動調整自己的投入比例，不委屈討好強人所難。',
+    state:['知道關係失衡，因預期有落差而感到痛苦。','釐清彼此互動差異，試著以平常心看待不同步調。','接納彼此不同的重視程度與親疏距離。'],
     tip:['覺得付出不對等時，先允許自己失落一下，這份真誠的在乎本身並沒有錯。',
          '試著了解對方的生活節奏與限制，把「他不在乎我」換成「我們現在的步調不一樣」「我們是不同的個體」。',
          '你已經能接納彼此的距離。記得，你付出的真誠一直都很有價值，也請留給重要的人一起經營這段關係。'] },
-  F03:{ name:'弦外之音', skill:'觀察與同理',
-    state:['不解於話語背後的試探與情緒，在反覆猜測與不安全感中迷茫','在情緒背後尋找真實需求，練習用更客觀的視角來看待相處的摩擦','用寬容與同理心看待相處中的起伏，不輕易隨對方情緒而擔憂'],
+  F03:{ name:'弦外之音', skill:'察言觀色',
+    goal:'讀出話語背後的情緒與需求，不確定時主動確認。',
+    state:['常因話語的意思感到不安，在反覆猜測中迷茫。','嘗試在文字中尋找真實含義，但仍容易產生誤解。','看懂話語外的隱藏訊息，看透互動的狀態。'],
     tip:['對方的話讓你反覆猜測時，先寫下「他說了什麼」和「我感覺到什麼」，把事實和推測分開。',
          '試著想想：「對方說這句話時，可能需要的是什麼？」必要時，可以溫柔地直接問一句。',
          '你已經能用同理心看待友情的起伏。不必隨著對方的情緒起伏不定，你可以穩穩地陪在他的身邊。'] },
-  L01:{ name:'自我保留', skill:'坦承與信任',
-    state:['接納害怕被背叛而受傷的自己，但仍習慣隱藏真實感受','坦然面對自己的不安全感，嘗試向對方敞開心扉，逐步建立安全的環境','在信任對方的同時，也擁有保護自己身心的底氣'],
+  L01:{ name:'自我保留', skill:'坦誠與信任',
+    goal:'覺察恐懼，分階段放下防衛，真實表達內在需求。',
+    state:['害怕受傷情緒不被接住，仍習慣隱藏真實感受。','逐步建立安全感，但有時仍感害怕和孤單。','能建立信任的連結，也擁有保護自己身心的底氣。'],
     tip:['害怕受傷是很正常的。先抱抱那個想保護自己的你，不用急著打開心門或是原諒誰。',
          '試著從一件小事開始分享，例如今天的心情，讓對方慢慢認識真實的你，也看看他如何給你回應。',
          '你已經能信任對方，也保有照顧自己的底氣。這份平衡，是很成熟的愛。'] },
   L02:{ name:'責任承擔', skill:'責任感',
-    state:['對未來的承諾與牽絆感到沉重，逃避與責任之中感到無力','試著與對方一起梳理未來，在承擔責任的過程中找到平衡與共識','不因未知的壓力而退縮，擁有踏實的心意與責任感'],
+    goal:'面對困難主動提出溝通協調，不逃避、冷處理。',
+    state:['對未來承諾與牽絆感到沉重，想逃避承擔責任。','嘗試在關係中尋找承擔責任的平衡與共識。','不因未知的旅途而退縮，擁有踏實的心意與責任感。'],
     tip:['覺得未來太沉重時，先把壓力寫下來，分成「現在就要面對的」和「還很遠的」。',
          '找個輕鬆的時間，和對方聊聊彼此對未來的想像，把「我需要一個人扛下一切」變成「我們是可以一起面對的」。',
          '你已經擁有踏實的心意。面對未知時，你們之間的共識將會互相營造最棒的避風港！'] },
-  L03:{ name:'情感失衡', skill:'共感力',
-    state:['過度吸收對方的情緒而感到精疲力竭，察覺自己的內耗','在相處中拉出適當的距離，看見雙方的核心需求差異','在理解彼此核心需求的基礎上，接住對方的脆弱同時心情安穩'],
+  L03:{ name:'情感失衡', skill:'情感共鳴',
+    goal:'釐清自己與伴侶在關係中的核心心理需求，互相滿足。',
+    state:['常盲目索取或付出而感到疲憊，在關係中失衡。','有時能在關係中看見核心需求差異。','理解彼此核心需求，接住對方同時自己保持安穩。'],
     tip:['留意自己是不是常因為對方的情緒而疲憊，你的感受同樣值得被照顧。',
          '試著在相處中留下專屬於自己的時間，也和對方聊聊彼此最在意的需求是什麼。',
          '你已經能接住對方的脆弱，同時保持安穩。記得，也讓對方有機會照顧你。'] },
   P01:{ name:'社會標籤', skill:'自我了解',
-    state:['在社會框架的束縛中逐漸迷失自己真正喜歡或擅長，並感到內耗','摸索屬於自己的生活樣貌','不被外界的定義所左右，在自己的節奏裡生活'],
+    goal:'掌握自身的真實熱情、核心能力與內在需求，不盲目',
+    state:['在社會的束縛中逐漸迷失喜好與專長，感到內耗。','嘗試摸索屬於自己的樣貌和熱情。','不被外界的定義所左右，在自己的節奏裡生活。'],
     tip:['試著寫下三件「就算沒人稱讚，我也想做」的事，那裡藏著真正的你。',
          '每個月嘗試一件新事物：一堂課、一個活動或一本書，慢慢拼出你想要的生活樣貌。',
          '你已經活在自己的節奏裡。當外界又想替你貼標籤時，你可以微笑著繼續做自己。'] },
   P02:{ name:'現實負擔', skill:'自我投資',
-    state:['分析現實的重擔與環境限制','學習特定技能、累積個人資本，為未來注入改變的可能','擁有保護自己的實力與底氣，脫離不合適環境與情緒勒索'],
+    goal:'透過自我成長來打破資源天花板',
+    state:['將精力花在無義小事上，捨不得花時間提升自己。','正學習、累積個人資本，為未來累積改變的可能。','擁有保護自己的底氣，脫離不適環境與情緒勒索。'],
     tip:['把現實的壓力和限制一條一條列出來。看清楚會比模糊的擔心焦慮更好找到方法面對。',
          '挑一項對未來有幫助的技能，每天向它投資 15 分鐘，時間會累積成使你改變的力量。',
          '你已經擁有保護自己的實力。需要的時候，你可以有底氣地離開不適合的環境。'] },
-  P03:{ name:'盲從世俗', skill:'思考獨立',
-    state:['缺乏自己的判斷而隨波逐流，關注太多不影響自己的消息','保有好奇心，不輕易接受表象也審視自己的思考盲點，避免個人偏見','建立屬於自己的認知框架，只看事實而不被情緒影響'],
+  P03:{ name:'盲從世俗', skill:'獨立思考',
+    goal:'透過理性思辨做出符合自身需求的選擇。',
+    state:['缺乏判斷而隨波逐流，會害怕與其他人不一樣。','嘗試分析風潮，但有時會關注過多無關的消息。','建立對事物彈性的適應，掌握底層而不被風潮影響。'],
     tip:['這週試著少滑一點和自己無關的消息，把注意力還給真正會影響你的事。',
          '遇到熱門風潮時，問問自己：「這是事實，還是大家的盲目？我同意的理由是什麼？」',
          '你已經建立了自己的思考框架。保持好奇、願意聽聽不同的聲音，你的判斷會更有廣度。'] },
-  M01:{ name:'慾望', skill:'釐清需求',
-    state:['在追逐未擁有的事物中感到興奮，但總消費不完','區分想要與需要，摸索自己的表層欲望背後的真正渴望','學會取捨、尋找及專注於適當的慾望'],
+  M01:{ name:'慾望驅使', skill:'釐清需求',
+    goal:'看清需求的代價，懂得在自身能力邊界內，不透支未來',
+    state:['常追求超出能力的生活享受或短期誘惑。','發現表層欲望背後有另外真正的渴望。','學會取捨、尋找及專注於適當的慾望。'],
     tip:['想買東西時，先把它放進購物車等三天，再來看看那份衝勁還在不在。',
          '問問自己：「我真正想要的是這個東西，還是它帶來的感覺？」找到慾望背後的真實心理。',
          '你已經懂得取捨。把錢和心力專注在真正讓你快樂的事物上，生活會更踏實。'] },
-  M02:{ name:'情緒性消費', skill:'轉移匱乏感',
-    state:['在短暫的快感退去後感到懊悔，但找不到解方','看見自己內心的匱乏，尋找其他安撫心情的管道','肯定自己的價值來自於個人本質並常抱持感恩'],
+  M02:{ name:'情緒性消費', skill:'理性消費',
+    goal:'懂得用健康、無負擔的方式安撫情緒。',
+    state:['常在衝動消費後，快感退去而感到懊悔。','發現自己內心的匱乏，嘗試尋找其他安撫的管道。','肯定自己的價值來自於個人本質而非外在物質。'],
     tip:['下次在心情低落時想買東西，先記下當下的情緒。覺察，就是改變的第一步。',
          '列一張「不用花錢的療癒清單」：散步、打給朋友、洗個熱水澡，難受時先試其中一項。',
          '你知道自己的價值不需要靠擁有奢侈品來證明。每天寫下一件值得感謝的小事，讓這份富足被記錄下來。'] },
-  M03:{ name:'盲目摸索', skill:'資產規劃',
-    state:['缺乏理財規劃的盲目支配中，常為不確定的未來感到焦慮','理清自己的財務現狀，練習分配擁有的資源','游刃有餘面對自己的財務規劃，建立踏實的保障'],
+  M03:{ name:'盲目摸索', skill:'財務規劃',
+    goal:'透過長期配置與資產規劃，建立個人金錢價值觀',
+    state:['缺乏理財觀念，盲目支配資源，對未知未來感到焦慮。','嘗試理清自己的財務現狀，學習分配擁有的資源。','已學會建立正確的投資知識，懂得財務規劃。'],
     tip:['先從生活上的記帳開始，不急著批判自己，只是看清楚錢都飛往了哪裡。',
          '試著把收入分成「生活、存錢、想做的事」三份預算，細項可以再慢慢調整。',
          '你已經能從容地規劃財務。定期回顧一次目標，讓這份安全感一直陪著你。'] }
@@ -1642,102 +1665,143 @@ function loadImg(src){
 }
 function wrapText(ctx, text, maxW){                 // 中文逐字換行，標點不放在行首
   const lines = []; let line = '';
-  const noStart = '，。、！？；：」』）…～';
+  const noStart = '，。、！？；：」』）…～', noEnd = '「『（';
   for (const ch of text){
     const t = line + ch;
-    if (ctx.measureText(t).width > maxW && line && !noStart.includes(ch)){ lines.push(line); line = ch; }
+    if (ctx.measureText(t).width > maxW && line && !noStart.includes(ch)){
+      if (noEnd.includes(line.slice(-1)) && line.length > 1){ lines.push(line.slice(0, -1)); line = line.slice(-1) + ch; }
+      else { lines.push(line); line = ch; }
+    }
     else line = t;
   }
   if (line) lines.push(line);
   return lines;
+}
+function wrapEven(ctx, text, maxW){                // 換行時把最後一行補長一點，避免只剩一兩個字
+  const base = wrapText(ctx, text, maxW);
+  if (base.length < 2 || base[base.length - 1].length > 4) return base;
+  let lo = maxW * .6, hi = maxW;
+  while (hi - lo > 4){ const mid = (lo + hi) / 2; if (wrapText(ctx, text, mid).length > base.length) lo = mid; else hi = mid; }
+  return wrapText(ctx, text, hi);
 }
 function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 async function makeRecord(top, f, lv, total){
   let img = $('#recImg');
   if (img.tagName !== 'IMG'){ const n = document.createElement('img'); n.id = 'recImg'; img.replaceWith(n); img = n; }
   img.removeAttribute('src'); $('#recSave').disabled = true;
-  await Promise.all(['400 40px FYSong', '400 30px Rounded', '500 30px Rounded'].map(x => document.fonts.load(x).catch(() => {})));
+  const allText = [f.skill, f.state[lv], f.tip[lv], TEXT.recSkillT, TEXT.recStateT, TEXT.recTipT, TEXT.recScore, TEXT.recScoreNote, TEXT.recSign,
+    THEMES[theme] ? THEMES[theme].name : '', TEXT.levels[lv].title, '｜0123456789.'].join('');
+  await Promise.all(['400 40px FYSong', '400 30px Rounded', '500 30px Rounded'].map(x => document.fonts.load(x, allText).catch(() => {})));   // 連新字也一起載入
   const card = await loadImg(CARD + top.code + '.webp');
   const logo = await loadImg(RECORD.logo);
   const W = 1080, M = 64, L = M + 64, TW = W - L * 2;
-  const ink = '#2f4651', blue = '#4e7486', red = '#a85a54', quiet = '#7a8f99';
+  // 顏色跟網站紙張風一樣（site-paper.css）
+  const ink = '#2f3d47', ink2 = '#44545f', ink3 = '#6b7c86', red = '#a85a54', stickyInk = '#5b84a0';
   const SONG = 'FYSong, "Noto Serif TC", serif', RND = 'Rounded, "PingFang TC", "Microsoft JhengHei", sans-serif';
+  // 字級只有 4 級：大字（能力）／內文／標籤／小字
+  const FS = { big: 96, text: 40, label: 32, small: 26 };
+  const fBig = `400 ${FS.big}px ${SONG}`, fText = `400 ${FS.text}px ${SONG}`, fLabel = `400 ${FS.label}px ${SONG}`, fSmall = `400 ${FS.small}px ${RND}`;
+  // 橫線紙：每 60px 一條線，文字都寫在線上
+  const RULE = 60, R0 = 14, onRule = y => Math.ceil((y - R0) / RULE) * RULE + R0, BASE = 14;
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
   const LOGO_H = 170; let logoBox = { top: 0, h: LOGO_H };
-  // 先量高度，再真的畫
-  const paint = draw => {
-    let y = M + 96;
-    const text = (t, font, color, x, yy, align = 'left', ls = '0px') => {
-      if (!draw) return; ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align;
-      if ('letterSpacing' in ctx) ctx.letterSpacing = ls; ctx.fillText(t, x, yy);
-      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    };
-    const para = (t, font, color, x, w, lh) => {
-      ctx.font = font; const ls = wrapText(ctx, t, w);
-      ls.forEach((l, i) => text(l, font, color, x, y + i * lh));
-      y += (ls.length - 1) * lh;
-    };
-    // 主題｜標題
-    text(`${THEMES[theme] ? THEMES[theme].name + '｜' : ''}${TEXT.recSkillT}`, `500 32px ${RND}`, blue, W / 2, y, 'center', '3px');
-    // 能力（最大）
-    y += 132; ctx.font = `400 112px ${SONG}`;
-    text(`「${f.skill}」`, `400 112px ${SONG}`, red, W / 2, y, 'center', '6px');
-    // 分隔線
-    y += 58;
-    if (draw){ ctx.strokeStyle = 'rgba(78,116,134,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - 120, y); ctx.lineTo(W / 2 + 120, y); ctx.stroke();
-      ctx.fillStyle = blue; ctx.beginPath(); ctx.arc(W / 2, y, 5, 0, Math.PI * 2); ctx.fill(); }
-    // 因素卡＋因素名稱＋階段
-    y += 50;
-    const cw = 200, ch = Math.round(cw * 1642 / 804), cx = L + 10;
-    if (draw && card){ ctx.save(); ctx.shadowColor = 'rgba(47,70,81,.22)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
-      rrect(ctx, cx, y, cw, ch, 14); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
-      ctx.save(); rrect(ctx, cx, y, cw, ch, 14); ctx.clip(); ctx.drawImage(card, cx, y, cw, ch); ctx.restore(); }
-    const rx = cx + cw + 56, ry = y + ch / 2;
-    text(TEXT.recFrom, `400 30px ${RND}`, blue, rx, ry - 78, 'left', '2px');
-    text(f.name, `400 64px ${SONG}`, ink, rx, ry + 8, 'left', '3px');
-    const lvText = `${TEXT.levels[lv].title}｜${TEXT.levels[lv].name}`;
-    ctx.font = `500 29px ${RND}`; const pw = ctx.measureText(lvText).width + 48;
-    if (draw){ rrect(ctx, rx, ry + 44, pw, 56, 28); ctx.fillStyle = 'rgba(78,116,134,.12)'; ctx.fill(); }
-    text(lvText, `500 29px ${RND}`, blue, rx + 24, ry + 82);
-    y += ch + 92;
-    // 現在的你能夠做到的
-    text(TEXT.recStateT, `500 32px ${RND}`, blue, L, y, 'left', '2px');
-    y += 64; para(f.state[lv], `400 40px ${SONG}`, ink, L, TW, 66);
-    // 可以繼續練習的方向（底色框）
-    y += 70;
-    const boxTop = y - 4, bp = 40;
-    ctx.font = `400 40px ${SONG}`; const tl = wrapText(ctx, f.tip[lv], TW - bp * 2);
-    const boxH = bp + 40 + 64 + (tl.length - 1) * 66 + bp + 6;
-    if (draw){ rrect(ctx, L - 8, boxTop, TW + 16, boxH, 24); ctx.fillStyle = 'rgba(168,90,84,.08)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(168,90,84,.25)'; ctx.lineWidth = 2; ctx.stroke(); }
-    y = boxTop + bp + 32;
-    text(TEXT.recTipT, `500 32px ${RND}`, red, L + bp - 8, y, 'left', '2px');
-    y += 64; para(f.tip[lv], `400 40px ${SONG}`, ink, L + bp - 8, TW - bp * 2, 66);
-    // 最下面一區：左邊分數、日期與署名；右邊 logo 水印（跟上面的框保持距離）
-    const footTop = boxTop + boxH + 56;
-    y = footTop + 30;
-    text(fill(TEXT.recScore, {n:total}), `500 26px ${RND}`, quiet, L, y);
-    y += 42; para(TEXT.recScoreNote, `400 26px ${RND}`, quiet, L, TW - 170, 42);
-    y += 48;
-    const d = new Date(), date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
-    text(`${date}　${TEXT.recSign}`, `400 26px ${RND}`, quiet, L, y);
-    logoBox = { top: footTop, h: LOGO_H };
-    return Math.max(y + 40, footTop + LOGO_H) + 40 + M;
+  const LS = { [fBig]: '5px', [fText]: '2px', [fLabel]: '4px', [fSmall]: '2px' };
+  const setFont = font => { ctx.font = font; if ('letterSpacing' in ctx) ctx.letterSpacing = LS[font] || '0px'; };
+  const measure = (t, font) => { setFont(font); return ctx.measureText(t).width; };
+  const tape = (x, y, w, h, deg) => {               // 半透明紙膠帶
+    ctx.save(); ctx.translate(x, y); ctx.rotate(deg * Math.PI / 180);
+    ctx.shadowColor = 'rgba(47,61,71,.12)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+    ctx.fillStyle = 'rgba(255,255,255,.66)'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
   };
-  const H = Math.max(1350, Math.ceil(paint(false)));
+  let sheetRuleEnd = 0;
+  // 先量高度，再真的畫（文字位置照 12/14 的版面，換成筆記本風）
+  const paint = draw => {
+    let y;
+    const text = (t, font, color, x, yy, align = 'left') => {
+      setFont(font); const w = ctx.measureText(t).width;
+      if (draw){ ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(t, x, yy); }
+      return w;
+    };
+    const para = (lines, font, color, x, lh) => {
+      lines.forEach((l, i) => text(l, font, color, x, y + i * lh));
+      y += (lines.length - 1) * lh;
+    };
+    // 左上：因素卡，像照片一樣用兩段紙膠帶貼在本子上
+    const cx = L, cy = 209, cw = 322, ch = Math.round(cw * 1642 / 804);
+    if (draw && card){ ctx.save(); ctx.shadowColor = 'rgba(47,61,71,.2)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8;
+      rrect(ctx, cx, cy, cw, ch, 22); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+      ctx.save(); rrect(ctx, cx, cy, cw, ch, 22); ctx.clip(); ctx.drawImage(card, cx, cy, cw, ch); ctx.restore();
+      tape(cx + 14, cy + 12, 120, 38, -40); tape(cx + cw - 14, cy + ch - 12, 120, 38, -40); }
+    // 右邊：〔主題〕此次遺憾你收穫的能力是（太長就換成兩行）＋能力
+    const rx = 486, rw = W - M - 24 - rx;
+    const tName = THEMES[theme] ? THEMES[theme].name : '';
+    const padX = 16, boxW = tName ? measure(tName, fLabel) + padX * 2 - 4 : 0;
+    const twoLines = tName && boxW + 20 + measure(TEXT.recSkillT, fLabel) > rw;
+    const tTitleY = onRule(494) - BASE;
+    const labelBox = (t, x, yy, color) => {           // 花卡上的標籤框
+      const w = measure(t, fLabel) + padX * 2 - 4;
+      if (draw){ ctx.fillStyle = '#fbfbf8'; ctx.fillRect(x, yy - 38, w, 52);
+        ctx.strokeStyle = 'rgba(47,61,71,.55)'; ctx.lineWidth = 2; ctx.strokeRect(x, yy - 38, w, 52); }
+      text(t, fLabel, color, x + padX, yy);
+      return w;
+    };
+    if (tName){
+      labelBox(tName, rx, twoLines ? tTitleY - RULE : tTitleY, ink);
+      text(TEXT.recSkillT, fLabel, ink2, twoLines ? rx : rx + boxW + 20, tTitleY);
+    } else text(TEXT.recSkillT, fLabel, ink2, rx, tTitleY);
+    let fs = FS.big;
+    const bigF = n => { const k = `400 ${n}px ${SONG}`; LS[k] = '5px'; return k; };
+    while (fs > 60 && measure(f.skill, bigF(fs)) > rw) fs -= 4;
+    text(f.skill, bigF(fs), red, rx, onRule(614) - BASE);
+    // 「現在的你能夠做到的」＋ Level 標籤框
+    y = onRule(Math.max(cy + ch, 616) + 100) - BASE;
+    text(TEXT.recStateT, fLabel, ink, L, y);
+    const lvText = TEXT.levels[lv].title;
+    labelBox(lvText, W - L - (measure(lvText, fLabel) + padX * 2 - 4), y, ink);
+    y += RULE; setFont(fText);
+    para(wrapEven(ctx, f.state[lv], TW + 16), fText, ink2, L, RULE);
+    // 送給你的一個小練習：貼了紙膠帶的黃色便利貼
+    const boxTop = y + 70, bp = 40, tipW = TW + 16 - bp * 2;
+    setFont(fText);
+    const tl = f.tip[lv].replace(/：(「[^」]*」)(?=.)/g, '：\n$1\n').replace(/：(?=[^\n])/g, '：\n')
+      .split('\n').filter(Boolean).flatMap(seg => wrapEven(ctx, seg, tipW));
+    const boxH = 136 + (tl.length - 1) * RULE + 64;
+    if (draw){
+      ctx.save(); ctx.translate(W / 2, boxTop + boxH / 2); ctx.rotate(-.5 * Math.PI / 180); ctx.translate(-W / 2, -(boxTop + boxH / 2));
+      ctx.save(); ctx.shadowColor = 'rgba(47,61,71,.26)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 10;
+      ctx.beginPath(); ctx.roundRect(L - 8, boxTop, TW + 16, boxH, [4, 4, 4, 30]); ctx.fillStyle = '#ebdf9a'; ctx.fill(); ctx.restore();
+    }
+    y = boxTop + 72;
+    text(TEXT.recTipT, fLabel, stickyInk, L + bp - 8, y);
+    y += 64; para(tl, fText, ink, L + bp - 8, RULE);
+    if (draw){ ctx.restore(); tape(W / 2, boxTop + 2, 150, 44, 3); }
+    // 最下面一區：分數、說明、日期寫在橫線上；右邊 logo 水印
+    const footTop = boxTop + boxH + 40;
+    y = onRule(footTop + 50) - BASE;
+    const yScore = y;
+    text(fill(TEXT.recScore, {n:total}), fSmall, ink3, L, y);
+    y += RULE; setFont(fSmall);
+    para(wrapText(ctx, TEXT.recScoreNote, TW - 170), fSmall, ink3, L, RULE);
+    y += RULE;
+    const d = new Date(), date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    text(`${date}　${TEXT.recSign}`, fSmall, ink3, L, y);
+    logoBox = { top: yScore - 40, h: LOGO_H };
+    sheetRuleEnd = y + BASE;
+    return Math.max(y, logoBox.top + LOGO_H) + 104;
+  };
+  const H = Math.ceil(paint(false));
   cv.width = W; cv.height = H;
-  // 背景：跟網站一樣的霧藍＋上下波點
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#dce6eb'); g.addColorStop(1, '#c4d3da');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,.7)';
-  for (let yy = 8; yy < H; yy += 18){
-    const k = Math.max(0, 1 - Math.min(yy, H - yy) / 150); if (!k) continue;
-    for (let xx = (yy / 18 % 2) * 9; xx < W; xx += 18){ ctx.beginPath(); ctx.arc(xx, yy, 1 + 3 * k, 0, Math.PI * 2); ctx.fill(); }
-  }
-  // 紙卡
-  ctx.save(); ctx.shadowColor = 'rgba(47,70,81,.18)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
-  rrect(ctx, M, M, W - M * 2, H - M * 2, 36); ctx.fillStyle = '#fbf7ec'; ctx.fill(); ctx.restore();
-  rrect(ctx, M + 14, M + 14, W - M * 2 - 28, H - M * 2 - 28, 26); ctx.strokeStyle = 'rgba(78,116,134,.22)'; ctx.lineWidth = 2; ctx.stroke();
+  // 背景：網站一樣的淺藍方格紙
+  ctx.fillStyle = '#e5edf2'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(112,146,168,.17)';
+  for (let g = 0; g < W; g += 44) ctx.fillRect(g, 0, 2, H);
+  for (let g = 0; g < H; g += 44) ctx.fillRect(0, g, W, 2);
+  // 白色橫線紙（筆記本內頁）
+  ctx.save(); ctx.shadowColor = 'rgba(47,61,71,.22)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+  ctx.fillStyle = '#fbfbf8'; ctx.fillRect(M, M, W - M * 2, H - M * 2); ctx.restore();
+  ctx.fillStyle = 'rgba(122,152,176,.32)';
+  for (let r = R0 + RULE * 3; r <= Math.min(sheetRuleEnd, H - M - 30); r += RULE) ctx.fillRect(M + 24, r, W - M * 2 - 48, 2);
+  tape(W / 2, M + 2, 190, 50, -2);
   paint(true);
   // logo 水印：右下角
   if (logo){ const lh = LOGO_H, lw = lh * logo.width / logo.height;

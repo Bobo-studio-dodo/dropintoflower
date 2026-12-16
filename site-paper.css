@@ -36,8 +36,9 @@
 /* ── 方格紙底（不再用雲朵天空） ── */
 html{background:var(--paper)}
 body{background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:var(--grid-size) var(--grid-size);background-position:-1px -1px}
+  /* 方格線是手繪感的微微抖動線（images/grid-wobble.svg：8×8 格一張，無縫重複；格子仍是 22px 正方形） */
+  background-image:url("images/grid-wobble.svg?v=1214a");
+  background-size:calc(var(--grid-size) * 8) calc(var(--grid-size) * 8);background-position:-12px -12px}
 .site-bg{display:none!important}
 
 /* ── 選單：像花卡上的標籤框 ── */
